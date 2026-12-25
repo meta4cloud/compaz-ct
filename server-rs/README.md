@@ -13,11 +13,15 @@ server-rs/
 ├── src/
 │   ├── main.rs          # 실행 진입점 (HOST, PORT)
 │   ├── lib.rs           # 라우팅, HTTP API, WebSocket, 메시지 처리
-│   ├── auth.rs          # HMAC 토큰 (파이썬 서버와 상호 호환)
+│   ├── auth.rs          # 로그인 토큰 서명과 확인
+│   ├── accounts.rs      # 계정 DB (가입, 승인, 비밀번호 해시)
+│   ├── records.rs       # 수업 기록 DB (출석, 채팅, 질문, 퀴즈, 녹화·첨부 목록)
+│   ├── discord.rs       # 디스코드 채널 글 가져오기
+│   ├── dual.rs          # 수강생 듀얼 화면, 클립보드 공유
 │   ├── config.rs        # 환경변수 설정
 │   ├── rooms.rs         # 방 상태, 퀴즈/설문(Poll), 브로드캐스트
-│   └── recorder.rs      # 이벤트 녹화(JSONL), 채팅 로그
-└── tests/server_test.rs # 통합 테스트 18건
+│   └── recorder.rs      # 이벤트 녹화(JSONL), 웹훅 설정
+└── tests/server_test.rs # 통합 테스트
 ```
 
 ## 실행
@@ -33,11 +37,12 @@ cargo test --manifest-path server-rs/Cargo.toml
 | 환경변수 | 기본값 |
 |---|---|
 | `HOST` / `PORT` | `127.0.0.1` / `8765` |
-| `LECTURE_SECRET` | `dev-secret-change-me` (운영 시 반드시 변경) |
-| `TEACHER_PASSWORD` / `ADMIN_PASSWORD` | `teacher` / `admin` |
+| `LECTURE_SECRET` | (자동) 처음 켤 때 만들어 DB에 저장 |
+| `TEACHER_PASSWORD` / `ADMIN_PASSWORD` | (없음) 정하면 켤 때 그 계정을 맞춘다 |
+| `DATA_DIR` | `server/data` (계정·수업 기록 DB) |
 | `RECORDINGS_DIR` / `CHATLOG_DIR` / `UPLOAD_DIR` | `server/recordings` / `server/chatlogs` / `server/uploads` |
 
-legacy의 파이썬 서버와 같은 포트·같은 폴더·같은 토큰 형식을 쓰므로, 필요하면 둘 중 하나만 띄운다.
+legacy의 파이썬 서버와 같은 포트를 쓰므로, 필요하면 둘 중 하나만 띄운다.
 
 ## 파이썬 서버와의 차이
 

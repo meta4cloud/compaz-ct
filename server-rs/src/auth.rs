@@ -1,7 +1,7 @@
-//! HMAC-SHA256 서명 토큰. 파이썬 서버와 같은 형식이라 서로의 토큰을 검증할 수 있다.
-//! 형식: base64url(JSON{name,role,exp}) + "." + base64url(HMAC(body))
+//! HMAC-SHA256 서명 토큰.
+//! 형식: base64url(JSON{id,ver,exp}) + "." + base64url(HMAC(body))
 
-use crate::config::Config;
+use crate::{accounts::Account, config::Config};
 use base64::{Engine, engine::general_purpose::URL_SAFE};
 use hmac::{Hmac, KeyInit, Mac};
 use serde_json::Value;
@@ -12,6 +12,7 @@ const TOKEN_TTL: u64 = 60 * 60 * 12;
 
 #[derive(Clone, Debug)]
 pub struct Claims {
+    pub id: String,
     pub name: String,
     pub role: String,
 }
@@ -35,15 +36,28 @@ fn mac(cfg: &Config) -> Hmac<Sha256> {
     Hmac::<Sha256>::new_from_slice(&cfg.secret).expect("HMAC은 모든 키 길이를 허용한다")
 }
 
-pub fn make_token(cfg: &Config, name: &str, role: &str) -> String {
-    let claims = serde_json::json!({ "name": name, "role": role, "exp": now() + TOKEN_TTL });
+fn sign(cfg: &Config, claims: Value) -> String {
     let body = URL_SAFE.encode(claims.to_string());
     let mut m = mac(cfg);
     m.update(body.as_bytes());
     format!("{body}.{}", URL_SAFE.encode(m.finalize().into_bytes()))
 }
 
-pub fn verify_token(cfg: &Config, token: &str) -> Option<Claims> {
+pub fn make_token(cfg: &Config, a: &Account) -> String {
+    sign(cfg, serde_json::json!({ "id": a.id, "ver": a.ver, "exp": now() + TOKEN_TTL }))
+}
+
+/// 송출 서버(restream-rs)가 한 강의실의 영상을 읽는 데만 쓰는 토큰. 계정이 아니라서 다른 기능에는 쓸 수 없다.
+pub fn make_read_token(cfg: &Config, room: &str) -> String {
+    sign(cfg, serde_json::json!({ "read": room, "exp": now() + TOKEN_TTL }))
+}
+
+pub fn verify_read_token(cfg: &Config, token: &str) -> Option<String> {
+    open(cfg, token)?.get("read")?.as_str().map(str::to_string)
+}
+
+/// 서명과 만료를 확인하고 내용을 꺼낸다.
+fn open(cfg: &Config, token: &str) -> Option<Value> {
     let (body, sig) = token.split_once('.')?;
     let sig = URL_SAFE.decode(sig).ok()?;
     let mut m = mac(cfg);
@@ -53,31 +67,12 @@ pub fn verify_token(cfg: &Config, token: &str) -> Option<Claims> {
     if claims.get("exp")?.as_f64()? <= now() as f64 {
         return None;
     }
-    Some(Claims {
-        name: claims.get("name")?.as_str()?.to_string(),
-        role: claims.get("role")?.as_str()?.to_string(),
-    })
+    Some(claims)
 }
 
-/// 상수 시간 문자열 비교(비밀번호용)
-fn eq_ct(a: &str, b: &str) -> bool {
-    let (a, b) = (a.as_bytes(), b.as_bytes());
-    let mut diff = (a.len() ^ b.len()) as u8;
-    for i in 0..a.len().max(b.len()) {
-        diff |= a.get(i).copied().unwrap_or(0) ^ b.get(i).copied().unwrap_or(0);
-    }
-    diff == 0
-}
-
-/// 강사/관리자는 비밀번호 필요, 그 외 이름은 수강생으로 입장.
-/// `kind`: "staff"(강의자 탭: 계정만) / "student"(수강생 탭: 강의자 아이디 사용 불가) / 그 외(이전 방식).
-pub fn login(cfg: &Config, name: &str, password: &str, kind: &str) -> Option<String> {
-    let is_account = cfg.users.iter().any(|(n, _, _)| n == name);
-    if (kind == "staff" && !is_account) || (kind == "student" && is_account) {
-        return None;
-    }
-    if let Some((_, expected, role)) = cfg.users.iter().find(|(n, _, _)| n == name) {
-        return eq_ct(password, expected).then(|| make_token(cfg, name, role));
-    }
-    (!name.trim().is_empty()).then(|| make_token(cfg, name, "student"))
+/// 이름·권한은 토큰이 아니라 DB의 지금 값을 쓴다. 정지되었거나 비밀번호가 바뀐 계정의 토큰은 거절한다.
+pub fn verify_token(cfg: &Config, token: &str) -> Option<Claims> {
+    let c = open(cfg, token)?;
+    let a = cfg.accounts.get(c.get("id")?.as_str()?)?;
+    (a.status == "active" && !a.temp && c.get("ver")?.as_i64()? == a.ver).then_some(Claims { id: a.id, name: a.name, role: a.role })
 }

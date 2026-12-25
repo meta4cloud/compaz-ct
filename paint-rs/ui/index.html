@@ -137,6 +137,7 @@ dialog button.primary{background:var(--accent);border-color:var(--accent);color:
  <button id="bRedo" title="다시 실행 (Ctrl+Y)"><svg class="i"><use href="#i-redo"/></svg>다시 실행</button>
  <span id="fileName"></span>
  <button id="bBrowser" title="파일 브라우저 (Ctrl+B)"><svg class="i"><use href="#i-folder"/></svg>파일 브라우저</button>
+ <button id="bOverlay" title="다른 프로그램 화면 위에 투명하게 띄워 그립니다"><svg class="i"><use href="#i-pen"/></svg>투명 그림판</button>
  <button id="bHelp" title="도움말 (F1)" aria-label="도움말"><svg class="i"><use href="#i-help"/></svg></button>
  <button id="bTheme" aria-label="테마 전환" title="화면 테마"></button>
 </header>
@@ -434,13 +435,28 @@ $("bBrowser").onclick=toggleBrowser;
 const HELP={use:`<h4>기본 사용법</h4><ol><li>왼쪽 <b>도구</b>에서 연필·브러시·도형 등을 고릅니다.</li><li><b>색</b>과 <b>굵기</b>를 정하고 캔버스에서 드래그해 그립니다.</li><li><b>칠판 색</b>은 배경만 바꾸고 그린 그림은 그대로입니다. 투명을 고르면 투명 PNG로 저장됩니다.</li><li>하단 슬라이더나 Ctrl+마우스 휠로 <b>확대/축소</b>(25%~400%)합니다.</li></ol>
  <h4>글씨 쓰기</h4><p><b>텍스트</b> 도구로 캔버스를 클릭하고 키보드로 입력합니다(한글 가능). <b>Ctrl+Enter</b> 또는 바깥 클릭으로 확정, <b>Esc</b>는 취소입니다. 글꼴과 크기는 왼쪽 옵션에서 정합니다.</p>
  <h4>선택과 삭제</h4><p><b>선택</b>으로 영역을 지정하고 <b>Delete</b>를 누르면 지워집니다. <b>영역 삭제</b>는 드래그한 영역을 바로 지웁니다.</p>
- <h4>보기</h4><p>왼쪽 <b>보기</b>에서 격자와 눈금(px·cm·mm)을 켤 수 있고, 상단 <b>파일 브라우저</b>로 폴더의 이미지를 바로 열 수 있습니다.</p>`,
+ <h4>보기</h4><p>왼쪽 <b>보기</b>에서 격자와 눈금(px·cm·mm)을 켤 수 있고, 상단 <b>파일 브라우저</b>로 폴더의 이미지를 바로 열 수 있습니다.</p>
+ <h4>투명 그림판</h4><p>상단 <b>투명 그림판</b>에서 모니터를 고르면 다른 프로그램 화면 위에 바로 그릴 수 있습니다. <b>Ctrl+Shift+D</b>로 그리기와 클릭 모드를 바꾸고, <b>Ctrl+Shift+X</b>로 끝냅니다(Mac은 Cmd).</p>`,
  about:`<h4>그림판 (Rust + Tauri)</h4><p>Produced by yundo</p><p>버전 0.1.0 · 화면은 웹(HTML/JS), 파일 입출력은 Rust가 맡습니다.</p>`};
-const KEYS=[["연필","P"],["브러시","B"],["지우개","E"],["직선","L"],["사각형","R"],["타원","O"],["텍스트","T"],["색 채우기","F"],["색 선택","I"],["이동","M"],["선택","S"],["영역 삭제","D"],["선택 영역 삭제","Delete"],["굵기 줄이기/늘리기","[  ]"],["실행 취소","Ctrl+Z"],["다시 실행","Ctrl+Y / Ctrl+Shift+Z"],["새로 만들기","Ctrl+N"],["열기","Ctrl+O"],["클립보드로 복사","Ctrl+Shift+C"],["저장","Ctrl+S"],["다른 이름으로 저장","Ctrl+Shift+S"],["파일 브라우저","Ctrl+B"],["확대 / 축소 / 실제 크기","Ctrl+= / Ctrl+- / Ctrl+0"],["도움말","F1"]];
+const KEYS=[["연필","P"],["브러시","B"],["지우개","E"],["직선","L"],["사각형","R"],["타원","O"],["텍스트","T"],["색 채우기","F"],["색 선택","I"],["이동","M"],["선택","S"],["영역 삭제","D"],["선택 영역 삭제","Delete"],["굵기 줄이기/늘리기","[  ]"],["실행 취소","Ctrl+Z"],["다시 실행","Ctrl+Y / Ctrl+Shift+Z"],["새로 만들기","Ctrl+N"],["열기","Ctrl+O"],["클립보드로 복사","Ctrl+Shift+C"],["저장","Ctrl+S"],["다른 이름으로 저장","Ctrl+Shift+S"],["파일 브라우저","Ctrl+B"],["확대 / 축소 / 실제 크기","Ctrl+= / Ctrl+- / Ctrl+0"],["투명 그림판: 그리기/클릭 전환","Ctrl+Shift+D"],["투명 그림판: 끝내기","Ctrl+Shift+X"],["도움말","F1"]];
 function showHelpTab(t){document.querySelectorAll("#helpTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));
  $("helpBody").innerHTML=t==="keys"?"<table>"+KEYS.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join("")+"</table>":HELP[t]}
 document.querySelectorAll("#helpTabs button").forEach(b=>b.onclick=()=>showHelpTab(b.dataset.t));
 function showHelp(){showHelpTab("use");$("help").showModal()}
+// ---------- 투명 그림판: 모니터를 골라 다른 프로그램 위에 그린다(Rust의 overlay.rs) ----------
+let overlayOn=false;
+function setOverlay(on){overlayOn=on;$("bOverlay").lastChild.textContent=on?"투명 그림판 끝내기":"투명 그림판"}
+$("bOverlay").onclick=async()=>{
+ if(!invoke){toast("투명 그림판은 데스크톱 앱에서만 쓸 수 있습니다");return}
+ try{
+  if(overlayOn){await invoke("overlay_close");return}
+  const ms=await invoke("overlay_monitors"),K=navigator.userAgent.includes("Mac")?"Cmd":"Ctrl";
+  const d=await ask("투명 그림판",`그릴 모니터를 고르세요. 그리기와 아래 프로그램 클릭은 ${K}+Shift+D로 바꾸고, ${K}+Shift+X로 끝냅니다.`,{ok:"시작",
+   fields:`<select name="mon" aria-label="모니터">${ms.map(m=>`<option value="${m.index}"${m.primary?" selected":""}>모니터 ${m.index+1} (${m.width}×${m.height})${m.primary?" · 주 모니터":""}</option>`).join("")}</select>`});
+  if(!d)return;
+  await invoke("overlay_open",{index:+d.querySelector("[name=mon]").value});setOverlay(true)
+ }catch(e){toast(String(e))}};
+if(T&&T.event)T.event.listen("overlay-closed",()=>setOverlay(false));
 $("bHelp").onclick=showHelp;$("helpClose").onclick=()=>$("help").close();
 // ---------- 창 닫기 전 저장 확인 ----------
 function choose(title,message,buttons){ // buttons: [{label,value,primary}] → 고른 value

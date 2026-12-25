@@ -6,8 +6,9 @@
   "build": { "frontendDist": "../ui" },
   "app": {
     "withGlobalTauri": true,
+    "macOSPrivateApi": true,
     "windows": [
-      { "title": "그림판 — Produced by yundo", "width": 1180, "height": 800, "minWidth": 760, "minHeight": 520 }
+      { "title": "그림판 — Produced by yundo", "width": 1180, "height": 800, "minWidth": 760, "minHeight": 520, "visible": false }
     ],
     "security": { "csp": null }
   },

@@ -1,0 +1,14 @@
+[package]
+name = "restream-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+axum = "0.8.9"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+tokio = { version = "1.54.1", features = ["full"] }
+
+[dev-dependencies]
+reqwest = { version = "0.13.5", features = ["json"] }
+tempfile = "3.27.0"

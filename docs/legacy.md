@@ -26,7 +26,7 @@ python -m unittest discover -s server/tests  # 15건
 
 - Rust 서버와 **같은 포트(8765)를 쓰므로 둘 중 하나만** 띄운다.
 - 데이터 폴더는 환경변수로 지정한다: `CHATLOG_DIR`, `RECORDINGS_DIR`, `UPLOAD_DIR`(기본값은 `legacy/python-server/server/` 아래라서, 프로젝트의 `server/chatlogs` 등을 쓰려면 지정해야 한다).
-- 토큰 형식이 같아서 `LECTURE_SECRET`이 같으면 두 서버의 토큰이 서로 통한다.
+- Rust 서버는 계정을 DB로 옮기면서 토큰 형식이 달라져, 두 서버의 토큰은 서로 통하지 않는다.
 
 ## 필요하면 다시 실행하기 — PySide6 그림판
 

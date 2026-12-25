@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+<title>강의도구</title>
+<style>
+:root{--bg:#f4f5f7;--panel:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--soft:#f3f4f6;--danger:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#0c0f14;--panel:#161a21;--ink:#e5e7eb;--muted:#9ca3af;--line:#272d38;--accent:#3b82f6;--soft:#1f242e;--danger:#f87171}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI","Malgun Gothic",sans-serif;padding:24px}
+form{width:100%;max-width:360px;display:grid;gap:12px}h1{font-size:20px;margin:0;text-align:center}p{margin:0;color:var(--muted);text-align:center;font-size:13px}
+input,button{font:inherit;color:inherit;border-radius:10px;border:1px solid var(--line);background:var(--soft);padding:11px 12px;width:100%}
+input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#go{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}button:disabled{opacity:.6}
+#check{background:none;border:0;color:var(--accent);padding:6px}#err{color:var(--danger);font-size:13px;text-align:center;min-height:1.5em}
+#recent{display:grid;gap:6px}#recent:empty{display:none}#recent button{text-align:left;background:var(--panel)}label{display:grid;gap:6px;font-size:13px;color:var(--muted)}label input{color:var(--ink);font-size:14px}
+</style></head><body>
+<form id="f"><h1>강의도구</h1><p>강의자가 알려 준 서버 주소를 입력하세요.</p>
+<label>서버 주소<input id="addr" placeholder="192.168.0.5:8765" autocomplete="off" autocapitalize="none" spellcheck="false" autofocus></label>
+<button id="go">들어가기</button><div id="err" role="alert"></div><div id="recent"></div>
+<button id="check" type="button">이 컴퓨터에서 되는 기능 점검</button></form>
+<script>
+const $=id=>document.getElementById(id);
+let recent=[];try{recent=JSON.parse(localStorage.recent||"[]").filter(x=>typeof x==="string").slice(0,3)}catch(e){}
+$("addr").value=recent[0]||"localhost:8765";
+for(const a of recent.slice(1)){const b=document.createElement("button");b.type="button";b.textContent=a;b.onclick=()=>{$("addr").value=a;open_(false)};$("recent").append(b)}
+async function open_(check){$("err").textContent="";$("go").disabled=$("check").disabled=true;$("go").textContent="연결 중…";
+ const address=$("addr").value.trim();
+ try{const before=localStorage.recent;localStorage.recent=JSON.stringify([address,...recent.filter(x=>x!==address)].slice(0,3)); // 연결되면 이 창이 바로 닫히므로 먼저 적어 둔다
+  try{await window.__TAURI__.core.invoke("open_server",{address,check})}catch(e){before===undefined?delete localStorage.recent:localStorage.recent=before;throw e}}
+ catch(e){$("err").textContent=String(e);$("go").disabled=$("check").disabled=false;$("go").textContent="들어가기"}}
+$("f").onsubmit=e=>{e.preventDefault();open_(false)};$("check").onclick=()=>open_(true);
+</script></body></html>

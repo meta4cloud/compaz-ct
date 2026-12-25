@@ -10,8 +10,10 @@ Produced by yundo
 |---|---|
 | [server-rs/](server-rs/README.md) | 강의도구 서버 (Rust, axum): 로그인, MediaMTX 인증, WebSocket 실시간 기능, 녹화·채팅·파일 |
 | [web/](web/) | 브라우저 화면 (강의 화면 `index.html`, 다시보기 `replay.html`). 서버 실행 파일에 포함됨 |
-| [paint-rs/](paint-rs/README.md) | 그림판 (Rust + Tauri) |
-| [server/](server/) | MediaMTX 설정(`mediamtx.yml`)과 실행 중 생기는 데이터(채팅 로그, 녹화 이벤트, 업로드) |
+| [restream-rs/](restream-rs/README.md) | YouTube 송출. 평소에는 강의 서버 안에서 함께 돈다 |
+| [paint-rs/](paint-rs/README.md) | 그림판과 화면 그림판 (Rust + Tauri) |
+| [app-rs/](app-rs/README.md) | 강의도구 앱 시제품 (Rust + Tauri). `web/` 화면을 앱 안에 넣어 서버에 연결한다 |
+| [server/](server/) | MediaMTX 설정(`mediamtx.yml`)과 실행 중 생기는 데이터(계정·수업 기록 DB, 녹화 이벤트, 업로드) |
 | [docs/](docs/) | 개발 문서 |
 | [legacy/](docs/legacy.md) | 이전 Python 코드(보관용): 파이썬 서버, PySide6 그림판, tkinter 그림판 |
 
@@ -21,6 +23,7 @@ Produced by yundo
 # 한 번에 백그라운드 실행 / 종료 (서버 + MediaMTX)
 scripts/start.sh
 scripts/stop.sh
+# Windows: powershell -ExecutionPolicy Bypass -File scripts\start.ps1 (종료는 stop.ps1)
 
 # 또는 각각 직접 실행
 # 강의도구 서버 (프로젝트 루트에서) → http://localhost:8765
@@ -37,12 +40,14 @@ cd paint-rs/src-tauri && cargo run
 
 ```bash
 cargo test --manifest-path server-rs/Cargo.toml     # 서버 통합 테스트
+cargo test --manifest-path restream-rs/Cargo.toml   # 송출 서버
 cargo test --manifest-path paint-rs/src-tauri/Cargo.toml   # 그림판 Rust 단위 테스트
 ```
 
 ## 문서
 
 - 사용 설명서·문제 해결: [docs/manual.md](docs/manual.md)
+- 전체 구조와 DB: [docs/architecture.md](docs/architecture.md)
 - 개발 기록: [docs/devlog.md](docs/devlog.md), 로드맵: [docs/roadmap.md](docs/roadmap.md)
 - 서버 API·메시지 규약: [docs/server-api.md](docs/server-api.md)
 - 이전 Python 코드를 다시 실행하는 방법: [docs/legacy.md](docs/legacy.md)

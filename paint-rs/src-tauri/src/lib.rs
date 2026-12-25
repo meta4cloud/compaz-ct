@@ -1,6 +1,8 @@
 //! 그림판(Rust + Tauri). 그리기와 화면은 `../ui`(웹 화면)가 맡고, 파일 열기·저장 같은
 //! 운영체제 기능은 이 Rust 쪽 명령(command)이 맡는다.
 
+pub mod overlay;
+
 use base64::{Engine, engine::general_purpose::STANDARD};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
@@ -189,9 +191,28 @@ fn close_cancelled(state: tauri::State<CloseState>) {
 }
 
 pub fn run() {
+    let context = tauri::generate_context!();
+    if std::env::args().any(|a| a == "--monitors") {
+        return print_monitors(context);
+    }
     tauri::Builder::default()
+        // 이미 켜져 있으면 새로 띄우지 않고, 켜져 있는 앱에 투명 그림판이나 창을 띄운다(가장 먼저 등록해야 한다)
+        .plugin(tauri_plugin_single_instance::init(|app, args, _| overlay::launched(app, &args)))
+        .setup(|app| {
+            overlay::launched(app.handle(), &std::env::args().collect::<Vec<_>>());
+            Ok(())
+        })
         .manage(CloseState(AtomicBool::new(false)))
+        .manage(overlay::DrawMode::default())
+        .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .on_window_event(|window, event| {
+            // 투명 그림판은 저장할 것이 없으므로 묻지 않고 닫는다
+            if window.label() == overlay::LABEL {
+                if let tauri::WindowEvent::CloseRequested { .. } = event {
+                    overlay::closed(window.app_handle());
+                }
+                return;
+            }
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 let state = window.app_handle().state::<CloseState>();
                 if should_block_close(&state.0) {
@@ -201,10 +222,28 @@ pub fn run() {
             }
         })
         .invoke_handler(tauri::generate_handler![
-            save_png_as, save_png_to, open_image, read_image, list_dir, quit_app, close_cancelled
+            save_png_as, save_png_to, open_image, read_image, list_dir, quit_app, close_cancelled,
+            overlay::overlay_monitors, overlay::overlay_open, overlay::overlay_mode, overlay::overlay_close, overlay::overlay_save
         ])
-        .run(tauri::generate_context!())
+        .run(context)
         .expect("그림판을 실행하지 못했습니다");
+}
+
+/// `--monitors`: 창을 띄우지 않고 모니터 배치만 JSON 한 줄로 내보낸다. 강의 서버가 모니터를 고르게 할 때 부른다.
+fn print_monitors(mut context: tauri::Context) {
+    context.config_mut().app.windows.clear();
+    let app = tauri::Builder::default()
+        .setup(|app| {
+            #[cfg(target_os = "macos")]
+            app.set_activation_policy(tauri::ActivationPolicy::Prohibited);
+            println!("{}", serde_json::to_string(&overlay::monitors(app.handle())?)?);
+            std::process::exit(0)
+        })
+        .run(context);
+    if let Err(e) = app {
+        eprintln!("{e}");
+        std::process::exit(1);
+    }
 }
 
 #[cfg(test)]

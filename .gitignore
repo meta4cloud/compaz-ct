@@ -4,6 +4,7 @@
 *.pem
 
 # 실행 중 생기는 데이터 (채팅 로그, 업로드, 녹화 — 개인정보 포함)
+server/data/
 server/chatlogs/
 server/uploads/
 server/recordings/

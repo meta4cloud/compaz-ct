@@ -2,7 +2,7 @@
 
 use crate::recorder::Recorder;
 use serde_json::{Map, Value, json};
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use tokio::sync::mpsc::UnboundedSender;
 
 pub const CHAT_HISTORY_MAX: usize = 200;
@@ -14,6 +14,11 @@ pub struct Member {
     pub tx: UnboundedSender<String>,
     pub name: String,
     pub role: String,
+    pub account: String,
+    /// 브라우저가 정한 컴퓨터 번호. 같은 아이디로 들어온 두 컴퓨터를 구분한다(없으면 빈 글자)
+    pub dev: String,
+    /// 진행 중인 수업의 출석 줄 번호
+    pub visit: Option<i64>,
 }
 
 impl Member {
@@ -40,6 +45,11 @@ impl Poll {
             v["anonymous"] = json!(a);
         }
         v
+    }
+
+    /// 이 사람이 고른 답(아직 안 골랐으면 null)
+    pub fn choice(&self, name: &str) -> Option<usize> {
+        self.votes.iter().find(|(n, _)| n == name).map(|(_, i)| *i)
     }
 
     pub fn vote(&mut self, name: &str, choice: usize) {
@@ -70,6 +80,13 @@ pub fn tally_of(poll: &Option<Poll>) -> Vec<usize> {
     poll.as_ref().map(Poll::tally).unwrap_or_default()
 }
 
+/// 채팅 웹훅 설정: 공개 채팅이 올 때 이 주소로 POST한다. format은 json/discord/slack.
+#[derive(Clone)]
+pub struct Webhook {
+    pub url: String,
+    pub format: String,
+}
+
 #[derive(Default)]
 pub struct Room {
     pub members: Vec<Member>,
@@ -78,7 +95,7 @@ pub struct Room {
     pub questions: Vec<Value>,
     pub recorder: Option<Recorder>,
     pub chat_history: VecDeque<Value>,
-    /// 서버 재시작 후 첫 입장 때 chatlogs 파일에서 복원했는지
+    /// 서버를 켠 뒤 저장된 대화를 불러왔는지
     pub chat_loaded: bool,
     /// 지금 화면을 공유 중인 수강생(강의자가 허용한 한 명)
     pub presenter: Option<String>,
@@ -91,8 +108,18 @@ pub struct Room {
     qid: u64,
     /// 판서 개체(글씨·도형·아이콘·펜 획)에 붙이는 번호. 이동(MOVE)이 이 번호로 개체를 가리킨다.
     oid: u64,
-    /// 지금 그리고 있는 펜 획의 번호(지우개 획은 이동할 수 없으므로 None)
-    pub stroke_oid: Option<u64>,
+    /// 사람별로 지금 그리고 있는 펜 획의 번호(지우개 획은 이동할 수 없으므로 없음). 여러 명이 동시에 그려도 획이 섞이지 않는다.
+    pub stroke_oid: HashMap<String, u64>,
+    /// 판서를 허용받은 수강생(여러 명 가능)
+    pub drawers: Vec<String>,
+    /// 판서를 요청하고 기다리는 수강생
+    pub draw_requests: Vec<String>,
+    /// 채팅 웹훅(강의자가 설정). DM은 보내지 않는다.
+    pub webhook: Option<Webhook>,
+    /// 같은 아이디로 들어온 수강생의 듀얼 화면과 클립보드(아이디별)
+    pub duals: HashMap<String, crate::dual::Dual>,
+    /// 진행 중인 수업(강의자가 들어와 있는 동안)
+    pub lesson: Option<i64>,
 }
 
 impl Room {
@@ -144,9 +171,41 @@ impl Room {
         self.members.retain(|m| it.next().is_some_and(|msg| m.send(msg)));
     }
 
+    /// 판서 허용 상태. 허용된 사람은 모두에게, 대기 요청 목록은 강의자에게만 보낸다.
+    pub fn pen_state(&self, staff: bool, name: &str) -> Value {
+        json!({
+            "drawers": self.drawers,
+            "requests": if staff { self.draw_requests.clone() } else { vec![] },
+            "requested": self.draw_requests.iter().any(|n| n == name),
+        })
+    }
+
+    pub fn broadcast_pen(&mut self) {
+        let msgs: Vec<Value> = self
+            .members
+            .iter()
+            .map(|m| json!({"type": "PEN_STATE", "payload": self.pen_state(crate::auth::is_staff(&m.role), &m.name)}))
+            .collect();
+        let mut it = msgs.iter();
+        self.members.retain(|m| it.next().is_some_and(|msg| m.send(msg)));
+    }
+
     pub fn broadcast_members(&mut self) {
-        let list: Vec<Value> =
-            self.members.iter().map(|m| json!({"name": m.name, "role": m.role})).collect();
+        // 한 사람이 여러 화면으로 들어와도 한 줄로 보인다
+        let mut seen = std::collections::HashSet::new();
+        let list: Vec<Value> = self
+            .members
+            .iter()
+            .filter(|m| seen.insert(m.account.as_str()))
+            .map(|m| {
+                let mut v = json!({"name": m.name, "role": m.role});
+                let screens = self.devices(&m.account).len();
+                if screens > 1 {
+                    v["screens"] = json!(screens);
+                }
+                v
+            })
+            .collect();
         self.broadcast(&json!({"type": "MEMBERS", "payload": {"members": list}}), None);
     }
 }

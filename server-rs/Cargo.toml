@@ -4,17 +4,28 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+argon2 = "0.6.0"
 axum = { version = "0.8.9", features = ["ws"] }
 base64 = "0.23.1"
 chrono = "0.4.45"
 futures-util = "0.3.34"
+getrandom = "0.4.4"
 hmac = "0.13.0"
+reqwest = { version = "0.13.5", features = ["json"] }
+restream-server = { path = "../restream-rs" }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = { version = "1.0.154", features = ["preserve_order"] }
 sha2 = "0.11.1"
 tokio = { version = "1.54.1", features = ["full"] }
+tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-webpki-roots"] }
 
 [dev-dependencies]
-reqwest = { version = "0.13.5", features = ["json"] }
+axum = "0.8.9"
 tempfile = "3.27.0"
-tokio-tungstenite = "0.30.0"
+
+# 비밀번호 해시는 최적화하지 않으면 한 번에 1초 가까이 걸려 시험이 느려진다
+[profile.dev.package.argon2]
+opt-level = 3
+[profile.dev.package.blake2]
+opt-level = 3

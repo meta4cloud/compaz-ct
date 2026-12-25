@@ -5,6 +5,8 @@ webrtcAllowOrigins: ['*']          # 운영 시 강의 사이트 도메인으로
 # (가상머신/VPN 어댑터가 있으면 MediaMTX가 엉뚱한 IP를 알려 줄 수 있다. IP가 바뀌면 여기도 고친다)
 webrtcAdditionalHosts: [172.16.24.25]
 webrtcLocalTCPAddress: :8189
+# RTSP(기본 :8554)는 송출 서버(restream-rs)가 영상을 끌어가는 통로다.
+# 송출 서버가 다른 PC면 방화벽에서 8554/tcp를 열어 줘야 한다(인증은 ?token=으로 검사).
 authMethod: http
 authHTTPAddress: http://localhost:8765/api/mediamtx/auth
 authHTTPExclude:

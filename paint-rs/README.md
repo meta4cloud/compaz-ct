@@ -6,6 +6,7 @@ PySide6 그림판을 Rust로 다시 만든 것이다(이전 앱은 [`legacy/pysi
 
 ```text
 paint-rs/
+├── ui/overlay.html         # 투명 그림판 화면(다른 프로그램 위에 띄우는 창)
 ├── ui/index.html           # 화면과 그리기 (캔버스, 도구, 색, 칠판 색, 실행 취소, 테마, 확대, 눈금, 격자, 파일 브라우저, 도움말)
 └── src-tauri/
     ├── Cargo.toml, build.rs, tauri.conf.json
@@ -13,6 +14,7 @@ paint-rs/
     ├── capabilities/default.json   # 화면이 "창 닫기 요청" 이벤트를 받을 권한
     └── src/
         ├── main.rs         # 진입점
+        ├── overlay.rs      # 화면 그림판: 투명 창, 모니터 선택, 그리기/클릭 통과 전환, 저장
         └── lib.rs          # 명령: save_png_as, save_png_to, open_image, read_image, list_dir, quit_app, close_cancelled (+ 단위 테스트)
 ```
 

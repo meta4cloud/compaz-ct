@@ -1,4 +1,4 @@
-//! 상호작용 이벤트 녹화(JSONL)와 채팅 로그. 파일 형식은 파이썬 서버와 같다.
+//! 상호작용 이벤트 녹화(JSONL)와 채팅 웹훅 설정 파일. 채팅·퀴즈 결과는 DB(records.rs)에 남긴다.
 
 use chrono::Local;
 use serde_json::{Value, json};
@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 pub const RECORDED_TYPES: &[&str] = &[
-    "SHAPE", "ICON", "BOARD_BG", "TEXT", "DRAW", "CLEAR", "SNIPPET", "QUIZ_START", "QUIZ_END", "QUESTION", "QUESTION_DONE", "CHAT",
+    "SHAPE", "ICON", "MOVE", "BOARD_BG", "TEXT", "DRAW", "CLEAR", "SNIPPET", "QUIZ_START", "QUIZ_END", "QUESTION", "QUESTION_DONE", "CHAT",
     "SURVEY_START", "SURVEY_END",
 ];
 
@@ -22,6 +22,9 @@ pub fn safe_room(room_id: &str) -> Option<&str> {
 pub struct Recorder {
     file: File,
     t0: Instant,
+    /// 파일 이름과 시작 시각: 수업 중 되돌려 보기가 기록·영상과 시간을 맞추는 데 쓴다
+    name: String,
+    wall: String,
 }
 
 impl Recorder {
@@ -29,10 +32,11 @@ impl Recorder {
         let folder = dir.join(safe_room(room_id)?);
         fs::create_dir_all(&folder).ok()?;
         let now = Local::now();
-        let path = folder.join(format!("{}.jsonl", now.format("%Y%m%d-%H%M%S")));
+        let name = format!("{}.jsonl", now.format("%Y%m%d-%H%M%S"));
+        let path = folder.join(&name);
         let file = OpenOptions::new().create(true).append(true).open(path).ok()?;
-        let mut r = Recorder { file, t0: Instant::now() };
-        r.line(json!({"t": 0, "type": "REC_START", "wall": now.to_rfc3339()}));
+        let mut r = Recorder { file, t0: Instant::now(), name, wall: now.to_rfc3339() };
+        r.line(json!({"t": 0, "type": "REC_START", "wall": r.wall}));
         Some(r)
     }
 
@@ -53,9 +57,20 @@ impl Recorder {
         }
     }
 
-    pub fn stop(mut self) {
+    /// 화면에 알려 줄 녹화 정보(파일, 시작 시각, 지금까지 지난 ms)
+    pub fn info(&self) -> Value {
+        json!({"file": self.name, "wall": self.wall, "elapsed": self.elapsed_ms()})
+    }
+
+    pub fn file_name(&self) -> &str {
+        &self.name
+    }
+
+    /// 끝내고 전체 길이(ms)를 돌려준다
+    pub fn stop(mut self) -> u64 {
         let t = self.elapsed_ms();
         self.line(json!({"t": t, "type": "REC_STOP"}));
+        t
     }
 }
 
@@ -87,50 +102,30 @@ pub fn read_recording(dir: &Path, room_id: &str, file: &str) -> Option<PathBuf> 
     path.is_file().then_some(path)
 }
 
-/// 방별 채팅 로그(녹화와 무관하게 저장). DM은 `to`에 수신자 이름.
-pub fn log_chat(dir: &Path, room_id: &str, name: &str, text: &str, to: Option<&str>, file: Option<&Value>) {
-    let Some(room) = safe_room(room_id) else { return };
-    let folder = dir.join(room);
-    if fs::create_dir_all(&folder).is_err() {
-        return;
-    }
-    let mut line = json!({"ts": Local::now().to_rfc3339(), "name": name, "text": text});
-    if let Some(to) = to {
-        line["to"] = json!(to);
-    }
-    if let Some(file) = file {
-        line["file"] = file.clone();
-    }
-    if let Ok(mut f) = OpenOptions::new().create(true).append(true).open(folder.join("chat.jsonl")) {
-        let _ = writeln!(f, "{line}");
-    }
+/// 방별 채팅 웹훅 설정 파일 경로
+fn webhook_path(dir: &Path, room_id: &str) -> Option<PathBuf> {
+    Some(dir.join(safe_room(room_id)?).join("webhook.json"))
 }
 
-/// 끝난 퀴즈·설문 한 건을 방별 `polls.jsonl`에 남긴다. 익명 설문은 사람별 선택을 저장하지 않는다.
-pub fn log_poll(dir: &Path, room_id: &str, kind: &str, poll: &crate::rooms::Poll) {
-    let Some(room) = safe_room(room_id) else { return };
-    let folder = dir.join(room);
-    if fs::create_dir_all(&folder).is_err() {
-        return;
+/// 웹훅 설정 저장. url이 비어 있으면 설정을 지운다(파일 삭제).
+pub fn save_webhook(dir: &Path, room_id: &str, url: &str, format: &str) -> bool {
+    let Some(path) = webhook_path(dir, room_id) else { return false };
+    if url.is_empty() {
+        let _ = fs::remove_file(&path);
+        return true;
     }
-    let mut line = json!({
-        "ts": Local::now().to_rfc3339(), "kind": kind, "question": poll.question,
-        "options": poll.options, "tally": poll.tally(), "voted": poll.votes.len(),
-    });
-    if poll.anonymous != Some(true) {
-        line["votes"] = poll.voters();
+    if let Some(folder) = path.parent() {
+        if fs::create_dir_all(folder).is_err() {
+            return false;
+        }
     }
-    if let Ok(mut f) = OpenOptions::new().create(true).append(true).open(folder.join("polls.jsonl")) {
-        let _ = writeln!(f, "{line}");
-    }
+    fs::write(&path, json!({"url": url, "format": format}).to_string()).is_ok()
 }
 
-pub fn read_polls(dir: &Path, room_id: &str) -> Option<PathBuf> {
-    let path = dir.join(safe_room(room_id)?).join("polls.jsonl");
-    path.is_file().then_some(path)
-}
-
-pub fn read_chatlog(dir: &Path, room_id: &str) -> Option<PathBuf> {
-    let path = dir.join(safe_room(room_id)?).join("chat.jsonl");
-    path.is_file().then_some(path)
+/// 저장된 웹훅 설정 읽기. 없거나 형식이 다르면 None.
+pub fn load_webhook(dir: &Path, room_id: &str) -> Option<(String, String)> {
+    let text = fs::read_to_string(webhook_path(dir, room_id)?).ok()?;
+    let v: Value = serde_json::from_str(&text).ok()?;
+    let url = v.get("url")?.as_str()?;
+    (!url.is_empty()).then(|| (url.to_string(), v.get("format").and_then(Value::as_str).unwrap_or("json").to_string()))
 }

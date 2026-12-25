@@ -3,40 +3,59 @@
 <meta name="color-scheme" content="light dark">
 <title>강의도구</title>
 <style>
-:root{--bg:#f1f5f9;--panel:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#2563eb;--accent-h:#1d4ed8;--soft:#f8fafc;--hover:#e2e8f0;
- --head1:#16324f;--head2:#1f4e79;--ok:#16a34a;--ok-bg:#dcfce7;--sel:#dbeafe;--danger:#dc2626;--msg:#f1f5f9;--mine:#dbeafe;--dm-bg:#f3e8ff;--dm:#6b21a8;
- --shadow:0 1px 3px rgba(15,23,42,.1);--r:12px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1220;--panel:#162033;--ink:#e5eaf3;--muted:#94a3b8;--line:#2a3750;--accent:#3b82f6;--accent-h:#2563eb;--soft:#1d2a40;--hover:#26354f;
- --head1:#0f1e33;--head2:#14304f;--ok:#4ade80;--ok-bg:#14532d;--sel:#1e3a6e;--danger:#f87171;--msg:#1d2a40;--mine:#1e3a6e;--dm-bg:#3b1f5e;--dm:#d8b4fe;--shadow:0 1px 3px rgba(0,0,0,.4)}}
-:root[data-theme="dark"]{--bg:#0b1220;--panel:#162033;--ink:#e5eaf3;--muted:#94a3b8;--line:#2a3750;--accent:#3b82f6;--accent-h:#2563eb;--soft:#1d2a40;--hover:#26354f;
- --head1:#0f1e33;--head2:#14304f;--ok:#4ade80;--ok-bg:#14532d;--sel:#1e3a6e;--danger:#f87171;--msg:#1d2a40;--mine:#1e3a6e;--dm-bg:#3b1f5e;--dm:#d8b4fe;--shadow:0 1px 3px rgba(0,0,0,.4)}
+:root{--bg:#f4f5f7;--panel:#fff;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--accent:#2563eb;--accent-h:#1d4ed8;--soft:#f3f4f6;--hover:#e5e7eb;
+ --ok:#15803d;--ok-bg:#dcfce7;--sel:#e0eaff;--danger:#dc2626;--danger-bg:#fee2e2;--msg:#f3f4f6;--mine:#e0eaff;--dm-bg:#f3e8ff;--dm:#6b21a8;
+ --shadow:0 1px 2px rgba(17,24,39,.05),0 4px 16px rgba(17,24,39,.05);--pop:0 12px 36px rgba(17,24,39,.2);--r:14px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0f14;--panel:#161a21;--ink:#e5e7eb;--muted:#9ca3af;--line:#272d38;--accent:#3b82f6;--accent-h:#2563eb;--soft:#1f242e;--hover:#2a313d;
+ --ok:#4ade80;--ok-bg:#12331f;--sel:#1c2f55;--danger:#f87171;--danger-bg:#3b1618;--msg:#1f242e;--mine:#1c2f55;--dm-bg:#33204d;--dm:#d8b4fe;--shadow:0 1px 2px rgba(0,0,0,.4);--pop:0 12px 36px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#0c0f14;--panel:#161a21;--ink:#e5e7eb;--muted:#9ca3af;--line:#272d38;--accent:#3b82f6;--accent-h:#2563eb;--soft:#1f242e;--hover:#2a313d;
+ --ok:#4ade80;--ok-bg:#12331f;--sel:#1c2f55;--danger:#f87171;--danger-bg:#3b1618;--msg:#1f242e;--mine:#1c2f55;--dm-bg:#33204d;--dm:#d8b4fe;--shadow:0 1px 2px rgba(0,0,0,.4);--pop:0 12px 36px rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 .credit{text-align:center;color:var(--muted);font-size:12px;padding:18px 16px 24px;letter-spacing:.3px}
 .i{width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 .i.rec{color:var(--danger)}
 button .i{margin-right:4px}
-#palette .ic .i{width:20px;height:20px;margin:0}
+#palette .i{width:21px;height:21px;margin:0}
 #themeBtn .i{margin:0;width:18px;height:18px}
 #login .logo .i{width:40px;height:40px;color:var(--accent)}
-header b .i{width:1.3em;height:1.3em;margin-right:6px;vertical-align:-.3em}
+header b .i{color:var(--accent);width:1.3em;height:1.3em;margin-right:6px;vertical-align:-.3em}
 body{font-family:-apple-system,"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
 a{color:var(--accent)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left));background:linear-gradient(90deg,var(--head1),var(--head2));color:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-header b{font-size:15px;letter-spacing:.3px}
-#roomLabel{font-size:12px;opacity:.8}
-#who{margin-left:auto;font-size:12px;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px;white-space:nowrap}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:8px;height:48px;padding:0 max(16px,env(safe-area-inset-left));background:var(--panel);border-bottom:1px solid var(--line)}
+header b{font-size:15px;font-weight:700}
+#roomLabel{font-size:13px;color:var(--muted)}
+#who{margin-left:auto;border:0;font-size:12px;background:var(--soft);color:var(--muted);padding:6px 12px;border-radius:99px;white-space:nowrap}
+#who:hover,#who.open{background:var(--hover);color:var(--ink)}
+#mePop{position:absolute;right:max(16px,env(safe-area-inset-left));top:calc(100% + 6px);z-index:12;width:250px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--pop);display:grid;gap:8px}
+#mePop[hidden],#mePop form[hidden]{display:none}#mePop form{display:grid;gap:8px}
+#mePop input{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:9px;font-size:13px;width:100%}
+#mePop button{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:8px 12px;font-size:13px;min-height:36px}
+#mePop button:hover{background:var(--hover)}#mePop form button{background:var(--accent);border-color:var(--accent);color:#fff}
+#mePop small{color:var(--muted)}#mePop small.bad{color:var(--danger)}
 #who:empty{display:none}
-#themeBtn{margin-left:auto;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:99px;width:34px;height:34px;font-size:15px}
+#themeBtn{margin-left:auto;background:none;border:0;color:var(--muted);border-radius:99px;width:34px;height:34px;font-size:15px}
 #who:not(:empty)~#themeBtn{margin-left:0}
-#helpBtn{margin-left:auto;background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:99px;height:34px;padding:0 12px;font-size:13px;font-weight:600}
-#helpBtn:hover{background:rgba(255,255,255,.28)}
+#helpBtn{margin-left:auto;background:none;border:0;color:var(--muted);border-radius:99px;height:34px;padding:0 12px;font-size:13px;font-weight:600}
+#helpBtn:hover{background:var(--hover);color:var(--ink)}
 #who:not(:empty)~#helpBtn{margin-left:0}
 #helpBtn~#themeBtn{margin-left:0}
 #help{position:fixed;inset:0;z-index:25;background:rgba(2,6,23,.6);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow-y:auto}
 #help.show{display:flex}
+#log{position:fixed;inset:0;z-index:25;background:rgba(2,6,23,.6);display:none;padding:5vh 16px;overflow-y:auto}
+#log.show{display:block}
+#log .card{background:var(--panel);color:var(--ink);border-radius:16px;max-width:980px;margin:0 auto;padding:18px 20px 20px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#log h3{margin:0 0 12px;font-size:18px;display:flex;align-items:center;gap:8px}#log h3 span{flex:1}
+#log button{background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:6px 12px;font-size:13px;color:var(--ink)}#log button:hover{background:var(--hover)}
+#log .cols{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+#logList{display:grid;gap:4px;max-height:66vh;overflow-y:auto}#logList button{text-align:left;border-color:transparent;background:none;display:grid;gap:2px}
+#logList button:hover{background:var(--hover)}#logList button.on{background:var(--sel);color:var(--accent)}#logList small{color:var(--muted)}#logList .now{color:var(--danger);font-weight:600}
+#logBody{min-width:0;max-height:66vh;overflow-y:auto}#logBody h4{margin:18px 0 6px;font-size:14px;display:flex;align-items:center;gap:8px}#logBody h4:first-child{margin-top:0}#logBody h4 span{flex:1}
+#logBody table{width:100%;border-collapse:collapse;font-size:13px}#logBody th{text-align:left;font-weight:600;color:var(--muted);font-size:12px}#logBody :is(th,td){padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#logBody .none{color:var(--muted);font-size:13px;margin:0}#logBody .q{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}#logBody .q small{color:var(--muted);display:block;margin-top:2px}
+@media(max-width:700px){#log .cols{grid-template-columns:1fr}#logList,#logBody{max-height:none}#logList{max-height:26vh}#log h3{flex-wrap:wrap}}
 #help .card{background:var(--panel);color:var(--ink);border-radius:16px;max-width:640px;width:100%;padding:20px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 #help h3{margin:0 0 4px;font-size:18px;display:flex;align-items:center;justify-content:space-between}
 #help h3 button{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}
@@ -46,7 +65,7 @@ header b{font-size:15px;letter-spacing:.3px}
 #help ul{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 #help code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-size:12px}
 #help[data-role="staff"] .h-student,#help[data-role="student"] .h-staff{display:none}
-#themeBtn:hover{background:rgba(255,255,255,.28)}
+#themeBtn:hover{background:var(--hover);color:var(--ink)}
 /* 입장 화면 */
 #login{max-width:380px;margin:min(8vh,60px) auto 0;background:var(--panel);border-radius:16px;padding:28px 26px;display:grid;gap:12px;box-shadow:0 12px 40px rgba(15,23,42,.18);width:calc(100% - 32px)}
 #login .logo{font-size:34px;text-align:center}
@@ -57,19 +76,22 @@ header b{font-size:15px;letter-spacing:.3px}
 #login input:focus{outline:2px solid var(--accent);border-color:transparent}
 #login button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px;font-size:15px;font-weight:600}
 #login button:hover{background:var(--accent-h)}
-#modeTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px}
-#login #modeTabs button{background:none;border:0;border-radius:9px;padding:9px;font-size:14px;color:var(--muted);font-weight:400}
-#login #modeTabs button:hover{background:none}
-#login #modeTabs button.on{background:var(--panel);color:var(--accent);font-weight:600;box-shadow:var(--shadow)}
-#login[data-mode="student"] .staff-only{display:none}
-#login .hintline{font-size:12px;color:var(--muted);text-align:center;margin:0}
+#login [data-for]{display:none}
+#login[data-mode="login"] [data-for~="login"],#login[data-mode="signup"] [data-for~="signup"],#login[data-mode="setup"] [data-for~="setup"],#login[data-mode="change"] [data-for~="change"]{display:grid}
+#login[data-mode="wait"]>label,#login[data-mode="wait"] #loginGo{display:none}
+#login .link{background:none;color:var(--accent);padding:4px;font-size:13px;font-weight:600;justify-self:center}
+#login .link:hover{background:none;text-decoration:underline}
+#login .link[hidden]{display:none}
+#login button:disabled{opacity:.6}
+#login .hintline{font-size:13px;color:var(--muted);text-align:center;margin:0;line-height:1.5}
+#login .hintline:empty{display:none}
 #err{color:var(--danger);font-size:12px;min-height:1em;text-align:center}
 /* 본문 */
-main{display:none;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14px max(14px,env(safe-area-inset-left));max-width:1500px;margin:0 auto;align-items:start}
+main{display:none;grid-template-columns:minmax(0,1fr) 360px;gap:12px;padding:12px max(12px,env(safe-area-inset-left));max-width:1680px;margin:0 auto;align-items:start}
 @media(max-width:1000px){main{grid-template-columns:1fr}}
 #board{display:flex;gap:8px;align-items:flex-start}
 #stageCol{flex:1;min-width:0}#stageCol #stage{width:100%}
-#stage{min-width:0;position:relative;aspect-ratio:16/9;background:#060a13;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 24px rgba(15,23,42,.3);outline:1px solid var(--line)}
+#stage{min-width:0;position:relative;aspect-ratio:16/9;background:#060a13;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
 #stage.staff{touch-action:none} /* 터치로 판서할 때 화면이 같이 스크롤되지 않게 */
 #stage video,#stage canvas{position:absolute;inset:0;width:100%;height:100%;border:0}
 #stage video{object-fit:contain}
@@ -78,14 +100,12 @@ main{display:none;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14p
 #stage.placing{cursor:copy}
 #stage.moving{cursor:move}
 #board{position:relative}
-#iconPick{position:absolute;left:122px;top:60px;z-index:6;display:none;grid-template-columns:repeat(5,40px);gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(15,23,42,.25)}
+#iconPick{position:absolute;left:64px;top:60px;z-index:6;display:none;grid-template-columns:repeat(5,40px);gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 8px 24px rgba(15,23,42,.25)}
 #iconPick.show{display:grid}
 #iconPick button{width:40px;height:40px;padding:0;border:1px solid var(--line);background:var(--soft);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
 #iconPick button:hover{background:var(--hover)}
 #iconPick button.on{background:var(--sel);border-color:var(--accent);color:var(--accent)}
 #iconPick svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#palette .tools{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%}
-#palette .tools button{width:100%}
 #palette .sub{display:none;width:100%}
 #palette .sub.show{display:block}
 @media(max-width:700px){#iconPick{left:8px;right:8px;top:auto;bottom:90px;grid-template-columns:repeat(5,1fr);width:auto}#iconPick button{width:100%}}
@@ -94,50 +114,87 @@ main{display:none;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14p
 #waiting small{display:block;font-size:12px;opacity:.8;max-width:420px}
 #waiting small[hidden]{display:none}
 #waiting.show{display:flex}
+#waiting .big{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(148,163,184,.14);color:#cbd5e1;margin-bottom:4px}
+#waiting .big .i{width:30px;height:30px}
+#waiting b{font-size:17px;font-weight:600;color:#e5e7eb}
+#waiting a{pointer-events:auto;position:relative;z-index:4;margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;background:rgba(148,163,184,.18);color:#f1f5f9;text-decoration:none;font-size:13px}
+#waiting a:hover{background:rgba(148,163,184,.3)}
 /* 판서 팔레트 */
-#palette{display:flex;flex-direction:column;gap:6px;align-items:center;width:110px;flex:none;background:var(--panel);border-radius:var(--r);padding:8px 6px;box-shadow:var(--shadow)}
+#palette{position:relative;display:flex;flex-direction:column;gap:4px;align-items:center;width:52px;flex:none;background:var(--panel);border-radius:var(--r);padding:6px;box-shadow:var(--shadow)}
 #palette.teacher-only{display:none}
-#palette button{width:48px;border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:6px 0;font-size:11px;line-height:1.2}
+#palette.student .staff-tool{display:none!important} /* 판서를 허용받은 수강생에게는 배경·전체 지우기를 숨긴다 */
+#palette button{position:relative;width:40px;height:40px;padding:0;border:0;background:none;border-radius:10px;display:flex;align-items:center;justify-content:center;transition:background .15s}
 #palette button:hover{background:var(--hover)}
-#palette button.on{background:var(--sel);border-color:var(--accent);font-weight:600}
-#palette button .ic{display:block;font-size:18px}
-#palette .cap{font-size:10px;font-weight:600;color:var(--muted);line-height:1;margin:0;letter-spacing:.2px;white-space:nowrap}
-#palette hr{width:100%;border:0;border-top:1px solid var(--line);margin:2px 0}
-#palette .sw{display:grid;grid-template-columns:repeat(2,20px);gap:6px}
-#palette .sw i{width:20px;height:20px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px #94a3b8;cursor:pointer}
-#palette .sw i.on{box-shadow:0 0 0 2px var(--accent)}
-#palette input[type=color]{width:34px;height:28px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
-#palette select{width:92px;font-size:11px;padding:4px 0;border:1px solid var(--line);border-radius:6px;background:var(--soft)}
+#palette button.on{background:var(--sel);color:var(--accent)}
+#palette .lb{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);background:#111827;color:#fff;font-size:12px;padding:5px 9px;border-radius:7px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;z-index:9}
+#palette button:hover .lb,#palette button:focus-visible .lb{opacity:1}
+#palette hr{width:28px;border:0;border-top:1px solid var(--line);margin:3px 0}
+#penDot{width:20px;height:20px;border-radius:50%;box-shadow:0 0 0 2px var(--panel),0 0 0 3px #94a3b8}
+#penPop{position:absolute;left:calc(100% + 10px);top:0;z-index:8;width:216px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--pop);display:grid;gap:10px}
+#penPop[hidden]{display:none}
+#penPop label{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+#penPop select{color:var(--ink);font-size:13px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--soft);width:100%}
+#penPop .sw{display:flex;align-items:center;justify-content:space-between}
+#penPop .sw i{width:22px;height:22px;border-radius:50%;border:2px solid var(--panel);box-shadow:0 0 0 1px #94a3b8;cursor:pointer}
+#penPop .sw i.on{box-shadow:0 0 0 2px var(--accent)}
+#penPop input[type=color]{width:26px;height:26px;padding:0;border:0;background:none;cursor:pointer}
+#penPop .hint{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 @media(max-width:700px){#board{flex-direction:column;align-items:stretch}#stage{flex:none;width:100%}
- #palette{order:2;flex-direction:row;width:100%;flex-wrap:wrap;justify-content:center;gap:8px}#palette hr{display:none}
- #palette button{width:auto;min-width:48px;padding:8px 10px}#palette .sw{grid-template-columns:repeat(6,28px)}#palette .sw i{width:28px;height:28px}}
+ #palette{order:2;flex-direction:row;width:100%;flex-wrap:wrap;justify-content:center}#palette hr{display:none}#penPop{left:0;top:auto;bottom:calc(100% + 8px)}#palette .lb{display:none}}
 /* 송출 컨트롤 */
-#controls{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:10px;background:var(--panel);border-radius:var(--r);padding:10px 12px;box-shadow:var(--shadow)}
-#controls .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
-#controls .grp+.grp{padding-left:14px;border-left:1px solid var(--line)}
-@media(max-width:700px){#controls .grp+.grp{padding-left:0;border-left:0}}
-#controls .grp:has(.meter):not(:has(.meter:not(.idle))){display:none} /* 송출 전에는 소리 막대를 숨겨 한 줄에 맞춘다 */
+#controls,#studentBar{position:relative;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:10px;background:var(--panel);border-radius:var(--r);padding:6px 8px;box-shadow:var(--shadow)}
+:is(#controls,#studentBar) .grp{display:flex;gap:2px;align-items:center}
+:is(#controls,#studentBar) .grp+.grp{padding-left:8px;border-left:1px solid var(--line)}
+:is(#controls,#studentBar) .grp[hidden],.meter[hidden]{display:none!important}
+:is(#controls,#studentBar) .grp button,:is(#controls,#studentBar) .grp a{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:54px;height:52px;padding:0 5px;border:0;background:none;border-radius:10px;font-size:11px;line-height:1.1;white-space:nowrap;color:var(--ink);text-decoration:none;transition:background .15s}
+:is(#controls,#studentBar) .grp .i{width:21px;height:21px;margin:0}
+:is(#controls,#studentBar) .grp button:hover,:is(#controls,#studentBar) .grp a:hover{background:var(--hover)}
+:is(#controls,#studentBar) .grp button.on{background:var(--ok-bg);color:var(--ok)}
+:is(#controls,#studentBar) .grp button.live{background:var(--danger-bg);color:var(--danger)}
+:is(#controls,#studentBar) .grp button.open{background:var(--sel);color:var(--accent)}
+#studentBar .grp button.wait{background:#fef3c7;color:#92400e}
+:root[data-theme="dark"] #studentBar .grp button.wait{background:#3f2f0b;color:#fcd34d}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) #studentBar .grp button.wait{background:#3f2f0b;color:#fcd34d}}
+#studentBar .grp button.primary{background:var(--accent);color:#fff}
+#studentBar .grp button:disabled{opacity:.6}
+#stState{flex:1;display:flex;flex-direction:column;font-size:12px;color:var(--muted);line-height:1.4;min-width:0}
+#stState span:empty{display:none}#stState .live{color:var(--danger);font-weight:600}
+@media(max-width:700px){#stState{order:9;flex:1 0 100%;padding:0 6px 4px}#stState:not(:has(span:not(:empty))){display:none}}
+.sound.off{color:var(--danger)!important}
+.sound.off::before{content:"";position:absolute;left:50%;top:calc(50% - 9px);width:26px;height:2px;border-radius:2px;background:currentColor;transform:translate(-50%,-50%) rotate(-45deg)}
+.sound .meter{position:absolute;left:8px;right:8px;bottom:2px}.sound .meter b{width:100%;height:3px}
+#pubState,#recState{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} /* 상태는 영상 위 배지로 보인다. 글자는 화면 낭독기용 */
+#ytForm{width:340px}#ytForm p,#dcBox p{margin:0;font-size:12px;color:var(--muted);line-height:1.5}#ytForm input[type=password]{width:100%}
+#ytMsg{font-size:13px}#ytMsg:empty{display:none}#ytMsg.live{color:var(--danger);font-weight:600}#ytMsg.bad,#dcMsg.bad{color:var(--danger)}
+#ytForm code{display:block;user-select:all;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:6px 8px;margin-top:4px;font-size:12px;color:var(--ink)}
+.pop button.go{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}.pop button.go:hover{background:var(--accent-h)}.pop button.go:disabled{opacity:.6}
+.via{font-size:10px;font-weight:600;color:#fff;background:#5865f2;border-radius:5px;padding:1px 5px;margin-left:5px}
+.msg .body{white-space:pre-wrap}.msg .body a.ext{display:block;color:var(--accent);overflow-wrap:anywhere}
+.side section>.teacher-only+.teacher-only h4{margin-top:18px}#dcBox{display:grid;gap:8px}#dcTok input{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:8px 10px;color:var(--ink);min-width:0;flex:1}#dcBox ol{margin:6px 0 0;padding-left:18px;font-size:12px;line-height:1.6;color:var(--muted)}#dcBox summary{cursor:pointer;font-size:12px;color:var(--accent)}#dcBox [hidden]{display:none!important}
+.pop{position:absolute;bottom:calc(100% + 8px);z-index:9;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--pop);max-width:calc(100% - 8px);display:grid;gap:10px}
+.pop[hidden]{display:none}
+.pop button,.pop select,.pop input[type=password]{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:6px 12px;font-size:13px;min-height:34px;color:var(--ink)}
+.pop button:hover{background:var(--hover)}
+.pop b.t{font-size:13px}
+.pop button.off,#spkBox button.off{color:var(--danger);border-color:var(--danger)}
+.srow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px}
+.srow>b{width:52px}.srow select{max-width:240px}.srow small{color:var(--muted)}
+#spkBox{display:inline-flex;align-items:center;gap:8px}#spkBox input{width:90px;accent-color:var(--accent)}
+#ovMap{position:relative;margin:auto}
+#ovMap button{position:absolute;padding:0;min-height:0;border-radius:8px;font-size:12px;line-height:1.35;overflow:hidden}
+#ovMap button b{display:block;font-size:18px}
+#ovMap button:hover{background:var(--sel);border-color:var(--accent);color:var(--accent)}
+.meter b{display:block;width:70px;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#16a34a;border-radius:99px}
+.meter.idle{opacity:.45}
 #badges{position:absolute;z-index:6;top:10px;right:10px;display:flex;gap:6px;pointer-events:none}
 #badges span{display:none;align-items:center;gap:5px;background:rgba(220,38,38,.92);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 #badges span.show{display:inline-flex}
 #badges span::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){#badges span::before{animation:none}}
-#controls .hint{font-size:12px;color:var(--muted);flex:1 1 100%}
-#controls button{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:7px 12px;font-size:13px;transition:.15s;min-height:36px}
-#controls .grp button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:62px;min-height:58px;padding:6px 2px;font-size:11px;line-height:1.1;white-space:nowrap} /* 팔레트와 같은 사각 아이콘 버튼 */
-#controls .grp button .i{width:22px;height:22px;margin:0}
-#controls button:hover{background:var(--hover)}
-#controls button.on{background:var(--ok-bg);border-color:var(--ok)}
-#controls select{border:1px solid var(--line);border-radius:9px;padding:6px;font-size:13px;background:var(--soft);min-height:36px}
-#controls .opt{font-size:13px;display:flex;align-items:center;gap:4px}
-.meter{display:flex;align-items:center;gap:4px;font-size:13px}
-.meter b{display:block;width:70px;height:9px;background:var(--line);border-radius:99px;overflow:hidden}
-.meter i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px}
-.meter.idle{opacity:.45}
-#pubState,#recState{font-size:12px;color:var(--danger);font-weight:600}
 /* 사이드: 탭 */
-.side{position:sticky;top:64px;display:flex;flex-direction:column;max-height:calc(100vh - 78px);background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.side{position:sticky;top:60px;display:flex;flex-direction:column;max-height:calc(100vh - 72px);background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
 @media(max-width:1000px){.side{position:static;max-height:none}}
 #tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);flex:none;scrollbar-width:none}
 #tabs button{flex:1 0 auto;background:none;border:0;border-bottom:2px solid transparent;padding:11px 10px;font-size:13px;color:var(--muted);white-space:nowrap;position:relative}
@@ -155,6 +212,7 @@ main{display:none;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14p
 .side section>h3{display:none}
 .side h4{margin:14px 0 6px;font-size:12px;color:var(--muted);letter-spacing:.3px}
 .side h4:first-child{margin-top:0}
+.side section>div+div>h4{margin-top:14px}
 .side input[type=text],.side textarea,.side select{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:9px;font-size:14px;width:100%;color:var(--ink)}
 .side textarea{resize:vertical}
 .side button{white-space:nowrap;flex:none;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 13px;font-size:13px;min-height:36px}
@@ -166,6 +224,7 @@ main{display:none;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14p
 #members li{padding:6px 0;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
 #members li::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e}
 #members .role{font-size:11px;color:var(--muted)}
+#members .penMini{margin-left:auto;padding:3px 8px;min-height:0;font-size:11px}
 #chat{max-height:46vh;min-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
 #chat .msg{background:var(--msg);border-radius:10px;padding:6px 10px;line-height:1.45;max-width:92%}
 #chat .msg.mine{background:var(--mine);align-self:flex-end}
@@ -187,17 +246,28 @@ main{display:none;grid-template-columns:minmax(0,1fr) 360px;gap:14px;padding:14p
 pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;white-space:pre-wrap;margin:6px 0;font-size:12px}
 .bar{background:linear-gradient(90deg,#3b82f6,#60a5fa);height:18px;margin:3px 0;color:#fff;font-size:11px;padding-left:6px;border-radius:4px;line-height:18px;white-space:nowrap;overflow:hidden}
 .done{text-decoration:line-through;opacity:.45}
+#stage button{font:inherit}
 .quiz-btn{margin:4px 4px 0 0}
 .quiz-btn.on{background:var(--ok-bg)!important;color:var(--ok)!important;border-color:var(--ok)!important}
+.quiz-btn.on::before{content:"✓ "}div:has(>.quiz-btn.on)>.quiz-btn:not(.on){background:var(--soft);color:var(--muted);border:1px solid var(--line)}
 .teacher-only,.student-only{display:none}
 #controls.teacher-only{display:none}
-#studentBar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;background:var(--panel);border-radius:var(--r);padding:10px 12px;box-shadow:var(--shadow)}
+/* 수업 중 되돌려 보기 */
+#dvr{position:absolute;inset:0;z-index:5;background:#060a13;display:none}
+#dvr.on{display:block}
+#dvr video{opacity:0}#dvr video.on{opacity:1}
+#dvr[data-bg="white"]{background:#fff}#dvr[data-bg="green"]{background:#2d4a3e}#dvr[data-bg="black"]{background:#111}
+#dvr[data-bg="grid"]{background-color:#fff;background-image:linear-gradient(#cbd5e1 1px,transparent 1px),linear-gradient(90deg,#cbd5e1 1px,transparent 1px);background-size:5% 8.889%}
+#dvr[data-bg]:not([data-bg="video"]) video{visibility:hidden}
+#dvrTag{position:absolute;top:10px;left:10px;background:rgba(180,83,9,.92);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px}
+#dvrBar{display:flex;align-items:center;gap:10px;margin-top:10px;background:var(--panel);border-radius:var(--r);padding:6px 10px;box-shadow:var(--shadow)}
+#dvrBar[hidden]{display:none}
+#dvrBar input{flex:1;min-width:0;accent-color:var(--accent)}
+#dvrBar button{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:6px 12px;font-size:13px;min-height:34px;white-space:nowrap}
+#dvrBar button:disabled{opacity:.5}
+#dvrBar #dvrLive.live{color:var(--danger);font-weight:700}
+#dvrTime{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 #studentBar.student-only{display:none}
-#studentBar button{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:7px 12px;font-size:13px;min-height:36px}
-#studentBar button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-#studentBar button:hover{filter:brightness(.96)}
-#shareStatus{font-size:13px;color:var(--muted)}
-#shareStatus.live{color:var(--danger);font-weight:600}
 #stage #shareV{display:none;z-index:1}
 #stage.sharing #shareV{display:block}
 #stage.sharing #remote,#stage.sharing #local{visibility:hidden}
@@ -215,6 +285,9 @@ pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;white-space:
 .shareRow button{padding:4px 10px!important;min-height:30px!important;font-size:12px!important}
 
 .empty{color:var(--muted);font-size:13px}
+.shareRow small{color:var(--muted)}.shareRow .tag{flex:none;font-size:11px;color:var(--muted)}
+.side details.acc summary{cursor:pointer;font-size:12px;color:var(--muted);font-weight:700;margin:14px 0 6px}
+.side #accAll{margin:0 0 4px;padding:4px 10px;min-height:30px;font-size:12px}
 /* 스크린샷 목록 */
 #shots{display:grid;gap:10px;margin-top:10px}
 .shot{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;font-size:12px}
@@ -228,6 +301,86 @@ pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;white-space:
 #lightbox span{color:#fff;font-size:13px}
 #toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 18px;border-radius:99px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:opacity .25s;pointer-events:none;z-index:30;max-width:92vw}
 #toast.show{opacity:1}
+/* 전체 화면: 화면 배치만 바꾼다. 영상은 16:9를 지켜야 판서 위치가 맞는다 */
+#fsBtn{position:absolute;right:10px;bottom:10px;z-index:7;width:40px;height:40px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(30,41,59,.85);color:#fff;opacity:.9;transition:opacity .15s}
+#fsBtn .i{margin:0;width:20px;height:20px}#fsBtn:hover,#fsBtn:focus-visible{opacity:1}
+#fsBar,#fsFeed,#fsHead{display:none}
+body.fs{background:#000;overflow:hidden}
+body.fs header,body.fs .credit,body.fs #mePop,body.fs #controls,body.fs #studentBar,body.fs #fsBtn{display:none}
+body.fs #stage{position:fixed;inset:0;margin:auto;width:min(100vw,177.778vh);height:auto;z-index:11;border-radius:0;box-shadow:none}
+@supports(height:100dvh){body.fs #stage{width:min(100vw,177.778dvh)}}
+body.fs #palette:not(.teacher-only){position:fixed;left:14px;top:14px;z-index:14;width:52px;flex-direction:column;max-height:none;box-shadow:var(--pop)}
+body.fs #iconPick{position:fixed;left:78px;right:auto;top:60px;bottom:auto;z-index:15;grid-template-columns:repeat(5,40px)}
+body.fs #penPop{left:calc(100% + 10px);top:0;bottom:auto}
+body.fs #fsBar{display:flex;position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:14;align-items:center;gap:6px;max-width:calc(100vw - 24px);padding:6px 8px;border-radius:16px;background:rgba(17,24,39,.88);color:#f3f4f6;box-shadow:var(--pop)}
+#fsBar>button,#fsBar #spkBox button{position:relative;display:inline-flex;align-items:center;gap:5px;border:0;background:none;color:inherit;border-radius:10px;height:38px;padding:0 10px;font-size:13px;white-space:nowrap}
+#fsBar>button .i{width:20px;height:20px;margin:0}
+#fsBar button:hover{background:rgba(255,255,255,.14)}
+#fsBar>button.on{background:#2563eb}
+#fsBar .sound.off,#fsBar #spkBox button.off{color:#fca5a5!important}
+#fsBar .sound.off::before{left:20px;top:50%}
+#fsBar>button.dot::after{content:"";position:absolute;top:5px;right:4px;width:8px;height:8px;border-radius:50%;background:#ef4444}
+#fsBar #spkBox #spkTest,#fsBar>button.teacher-only,#fsBar>button.student-only{display:none}
+#fsBar>button.wait{color:#fde68a}#fsBar>button.live{color:#fca5a5}
+body.fs.chat #badges{right:calc(min(340px,100vw - 28px) + 26px)}
+#fsBar #dvrBar{margin:0;padding:0 4px;background:none;box-shadow:none;width:min(38vw,520px)}
+#fsBar #dvrBar button{border:0;background:rgba(255,255,255,.12)}
+#fsBar #dvrTime{color:#d1d5db}
+body.fs .side{display:none}
+body.fs.chat .side{display:flex;position:fixed;right:14px;top:14px;bottom:84px;left:auto;width:min(340px,calc(100vw - 28px));height:auto;min-height:0;max-height:none;z-index:13;box-shadow:var(--pop);
+ --panel:rgba(17,24,39,var(--fsA,.7));--ink:#f3f4f6;--muted:#c3c9d4;--line:rgba(255,255,255,.16);--soft:rgba(255,255,255,.12);--hover:rgba(255,255,255,.2);--msg:rgba(255,255,255,.12);--mine:rgba(59,130,246,.45);--dm-bg:rgba(147,51,234,.45);--dm:#f3e8ff;--sel:rgba(59,130,246,.4);color:var(--ink)}
+body.fs.chat .side option{color:#111827;background:#fff}
+body.fs.chat #tabs button.on{color:#93c5fd;border-color:#93c5fd}
+body.fs.chat #panes{display:flex;flex-direction:column;min-height:0;max-height:none}
+body.fs.chat .side section[data-tab="chat"].on{display:flex;flex-direction:column;flex:1;min-height:0}
+body.fs.chat #chat{flex:1;min-height:0;max-height:none}
+body.fs.chat #fsHead{display:flex;align-items:center;gap:8px;padding:8px 12px 0;font-size:12px;color:var(--muted);flex:none}
+#fsHead input{flex:1;min-width:0;accent-color:#3b82f6}
+.side #fsHead button{background:none;color:inherit;padding:4px 8px;min-height:28px}
+body.fs:not(.chat) #fsFeed{display:flex;flex-direction:column;align-items:flex-end;gap:6px;position:fixed;right:16px;bottom:84px;z-index:12;width:min(340px,calc(100vw - 32px));pointer-events:none}
+#fsFeed div{background:rgba(17,24,39,.72);color:#fff;border-radius:12px;padding:7px 12px;font-size:14px;line-height:1.4;max-width:100%;overflow-wrap:anywhere;animation:feed 7s forwards}
+#fsFeed b{display:block;font-size:11px;font-weight:600;color:#cbd5e1}
+@keyframes feed{0%{opacity:0;transform:translateY(8px)}4%,90%{opacity:1;transform:none}100%{opacity:0}}
+body.fs #fsBar,body.fs #palette{transition:opacity .25s}
+body.fs.idle #fsBar,body.fs.idle #palette{opacity:0;pointer-events:none}
+body.fs.idle #stage:not(.staff){cursor:none}
+body.fs #toast{top:20px}
+/* 내 화면을 공유하는 중에는 겹쳐 보는 채팅도 함께 보일 수 있어 귓속말 내용을 가린다 */
+body.fs.sharing-out #chat .msg.dm:not(.reveal){cursor:pointer}
+body.fs.sharing-out #chat .msg.dm:not(.reveal) .name,body.fs.sharing-out #chat .msg.dm:not(.reveal) .body{display:none}
+body.fs.sharing-out #chat .msg.dm:not(.reveal)::after{content:"귓속말 · 화면 공유 중이라 숨김 (눌러서 보기)";font-size:12px}
+@media(prefers-reduced-motion:reduce){#fsFeed div{animation:none}}
+@media(max-width:700px){body.fs #fsBar{flex-wrap:wrap;justify-content:center;width:max-content}#fsBar #dvrBar{width:calc(100vw - 48px);order:-1}}
+@media(max-width:700px) and (orientation:portrait){body.fs.chat #stage{margin:0 auto auto}body.fs.chat .side{top:calc(56.25vw + 10px);right:0;left:0;bottom:130px;width:auto;margin:0 10px}body.fs.chat #badges{right:10px}} /* 세로 휴대폰: 영상 아래에 채팅 */
+/* 듀얼 화면: 같은 아이디로 들어온 두 컴퓨터가 나눠 맡는다. 전체 화면에서는 어느 쪽이든 영상을 본다 */
+#dualBtn{border:0;font-size:12px;background:var(--sel);color:var(--accent);padding:6px 12px;border-radius:99px;white-space:nowrap}#dualBtn[hidden]{display:none}
+#dualBtn.dot::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--danger);margin-left:6px}
+#dualPop{position:absolute;right:max(16px,env(safe-area-inset-left));top:calc(100% + 6px);z-index:12;width:min(340px,calc(100vw - 24px));max-height:calc(100vh - 70px);overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--pop);display:grid;gap:10px;font-size:13px}
+#dualPop[hidden],#dualPop [hidden]{display:none}#dualPop p{margin:0;line-height:1.5}#dualPop small{color:var(--muted);line-height:1.5}#dualPop hr{width:100%;border:0;border-top:1px solid var(--line);margin:2px 0}
+#dualPop button,#clipCard button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:6px 12px;font-size:13px;min-height:34px;white-space:nowrap}
+#dualPop button:hover,#clipCard button:hover{background:var(--hover)}
+#dualPop .acts{display:flex;gap:6px;flex-wrap:wrap}#dualPop input{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:9px;font-size:13px;width:100%;color:var(--ink)}
+.clip{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)}.clip>div{flex:1;min-width:0}
+.clip .tx{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;white-space:pre-wrap}
+.clip img{max-width:100%;max-height:70px;border-radius:6px;display:block}
+#clipCard{position:fixed;right:16px;bottom:16px;z-index:29;width:min(440px,calc(100vw - 24px));display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--pop);font-size:13px}
+#clipCard[hidden]{display:none}#clipCard .clip{flex:1;border:0;padding:0;min-width:0}#clipCard .go{background:var(--accent);border-color:transparent;color:#fff}#clipCard .go:hover{background:var(--accent-h)}body.fs #clipCard{bottom:90px}@media(max-width:700px){#clipCard{right:12px;bottom:12px}body.dual-chat:not(.fs) #chat{height:46vh}}
+body:is(.dual-video,.dual-chat) .credit{display:none}
+body.dual-video:not(.fs) main{grid-template-columns:minmax(0,1fr);max-width:none}body.dual-video:not(.fs) .side,body.dual-video #fsChat{display:none}
+body.dual-video:not(.fs) #board{max-width:max(480px,calc((100vh - 190px)*16/9 + 60px));margin:0 auto}
+body.dual-chat:not(.fs) main{grid-template-columns:minmax(0,1fr)}
+body.dual-chat:not(.fs) :is(#stage,#dvrBar,#palette,#iconPick,#studentBar .grp:not(:first-child)),body.dual-chat:not(.fs) #tabs [data-tab="shot"]{display:none!important}
+body.dual-chat:not(.fs) #studentBar{margin-top:0}
+@media(min-width:1001px){body.dual-chat:not(.fs) .side{height:calc(100vh - 190px);min-height:420px}
+ body.dual-chat:not(.fs) #tabs{display:none}
+ body.dual-chat:not(.fs) #panes{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0 20px;padding:0 16px 16px;overflow:hidden}
+ body.dual-chat:not(.fs) .side section[data-tab]{display:block;overflow-y:auto;min-height:0}
+ body.dual-chat:not(.fs) .side section[data-tab]::before{content:"채팅";display:block;position:sticky;top:0;z-index:1;background:var(--panel);padding:14px 0 10px;font-weight:700;font-size:14px}
+ body.dual-chat:not(.fs) .side section[data-tab="chat"]{display:flex;flex-direction:column;grid-row:1/3}
+ body.dual-chat:not(.fs) .side section[data-tab="act"]{grid-column:2;grid-row:1/3}body.dual-chat:not(.fs) .side section[data-tab="act"]::before{content:"퀴즈·설문"}
+ body.dual-chat:not(.fs) .side section[data-tab="qa"]{grid-column:3;grid-row:1}body.dual-chat:not(.fs) .side section[data-tab="qa"]::before{content:"질문"}
+ body.dual-chat:not(.fs) .side section[data-tab="who"]{grid-column:3;grid-row:2;max-height:30vh}body.dual-chat:not(.fs) .side section[data-tab="who"]::before{content:"참여자"}
+ body.dual-chat:not(.fs) .side section[data-tab="shot"]{display:none}body.dual-chat:not(.fs) .side #chat{flex:1;min-height:0;max-height:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
@@ -244,8 +397,15 @@ pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;white-space:
 <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l8-8"/></symbol>
 <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11V5.5a1.5 1.5 0 0 1 3 0V14"/><path d="M8 13l-1.6-2.2a1.5 1.5 0 0 0-2.4 1.8L7 18a6 6 0 0 0 5 3h1.5a5.5 5.5 0 0 0 5.5-5.5V14"/></symbol>
 <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+<symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
 <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+<symbol id="i-unfull" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.500-6 3.500z"/></symbol>
+<symbol id="i-pip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><rect x="12" y="12" width="7" height="5" rx="1"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M12 13V8M9.5 10.5L12 8l2.5 2.5"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-shape" viewBox="0 0 24 24"><rect x="3" y="11" width="10" height="10" rx="1.5"/><circle cx="16" cy="8" r="5"/></symbol>
 <symbol id="i-move" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></symbol>
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
@@ -258,75 +418,100 @@ pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;white-space:
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></symbol>
 </defs></svg>
-<header><b><svg class="i"><use href="#i-book"/></svg>강의도구</b><span id="roomLabel"></span><span id="who"></span><button id="helpBtn" type="button" aria-haspopup="dialog" title="도움말 (사용 방법, 문제 해결)">? 도움말</button><button id="themeBtn" title="화면 테마: 자동 / 밝게 / 어둡게" aria-label="테마 전환"></button></header>
-<form id="login" data-mode="student"><div class="logo"><svg class="i"><use href="#i-book"/></svg></div><h2>강의 입장</h2>
- <div id="modeTabs" role="tablist"><button type="button" data-mode="student" class="on">수강생</button><button type="button" data-mode="staff">강의자</button></div>
- <label><span id="nameLabel">이름</span><input id="name" placeholder="홍길동" required autocomplete="off"></label>
- <label>강의실(방)<input id="room" value="class1" autocomplete="off"></label>
- <label class="staff-only">비밀번호<input id="pw" type="password" placeholder="강의자 비밀번호" autocomplete="current-password"></label>
- <p class="hintline" id="modeHint">이름만 입력하면 입장할 수 있습니다.</p>
- <button>입장</button><small id="err"></small></form>
+<header><b><svg class="i"><use href="#i-book"/></svg>강의도구</b><span id="roomLabel"></span><button id="who" type="button" aria-haspopup="dialog"></button><button id="dualBtn" type="button" aria-haspopup="dialog" hidden></button><button id="helpBtn" type="button" aria-haspopup="dialog" title="도움말 (사용 방법, 문제 해결)">? 도움말</button><button id="themeBtn" title="화면 테마: 자동 / 밝게 / 어둡게" aria-label="테마 전환"></button>
+<div id="mePop" role="dialog" aria-label="내 계정" hidden><button id="pwOpen" type="button">비밀번호 바꾸기</button>
+ <form id="pwForm" hidden><input id="pwOld" type="password" placeholder="지금 비밀번호" autocomplete="current-password" required><input id="pwNew" type="password" placeholder="새 비밀번호 (8자 이상)" autocomplete="new-password" minlength="8" required><input id="pwNew2" type="password" placeholder="새 비밀번호 한 번 더" autocomplete="new-password" required><button>바꾸기</button><small id="pwMsg" aria-live="polite">바꾸면 다른 곳에서 열어 둔 화면은 로그아웃됩니다.</small></form>
+ <button id="logout" type="button">로그아웃</button></div>
+<div id="dualPop" role="dialog" aria-label="듀얼 화면과 클립보드" hidden><b>듀얼 화면</b><p id="dualSay"></p>
+ <div class="acts"><button id="dualSwap" type="button">두 컴퓨터 바꾸기</button><button id="dualOff" type="button"></button></div><hr>
+ <b>클립보드 공유</b><input id="clipIn" placeholder="여기에 붙여 넣으면 다른 컴퓨터로 보냅니다" autocomplete="off" aria-label="다른 컴퓨터로 보낼 내용 붙여 넣기">
+ <div class="acts" id="clipSendBox"><button id="clipSend" type="button">복사해 둔 내용 보내기</button></div>
+ <small>입력 칸 밖이면 강의 화면 어디서나 <kbd id="clipKey"></kbd>로도 보냅니다. 내 컴퓨터에만 보이고, 두 대 모두 나가면 지워집니다.</small>
+ <div id="clips"></div><div class="acts"><button id="clipClear" type="button" hidden>모두 지우기</button></div></div></header>
+<form id="login" data-mode="login"><div class="logo"><svg class="i"><use href="#i-book"/></svg></div><h2 id="loginTitle">로그인</h2>
+ <p class="hintline" id="modeHint"></p>
+ <label data-for="login signup setup">아이디<input id="uid" placeholder="영문·숫자 3~20자" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+ <label data-for="signup setup">이름<input id="nick" placeholder="강의실에서 보일 이름" maxlength="20" autocomplete="name"></label>
+ <label data-for="login signup setup">비밀번호<input id="pw" type="password" autocomplete="current-password"></label>
+ <label data-for="change">새 비밀번호<input id="npw" type="password" placeholder="8자 이상" autocomplete="new-password"></label>
+ <label data-for="signup setup change">비밀번호 한 번 더<input id="pw2" type="password" autocomplete="new-password"></label>
+ <label data-for="login signup">강의실(방)<input id="room" value="class1" autocomplete="off"></label>
+ <button id="loginGo">로그인</button><small id="err" role="alert"></small>
+ <button type="button" class="link" id="modeSwap"></button></form>
 <main>
  <div>
   <div id="board">
   <div id="palette" class="teacher-only" aria-label="판서 도구">
-   <label class="cap">도구</label>
-   <div class="tools">
-   <button id="toolPen" class="on" title="펜: 영상 위를 드래그하면 판서"><span class="ic"><svg class="i"><use href="#i-pen"/></svg></span>펜</button>
-   <button id="toolHl" title="형광펜: 반투명한 굵은 선으로 강조합니다"><span class="ic"><svg class="i"><use href="#i-hl"/></svg></span>형광펜</button>
-   <button id="toolEraser" title="지우개: 지나간 판서를 지웁니다 (영상은 지워지지 않습니다)"><span class="ic"><svg class="i"><use href="#i-eraser"/></svg></span>지우개</button>
-   <button id="toolText" title="글씨: 영상 위를 클릭하고 키보드로 입력, Enter로 확정"><span class="ic"><svg class="i"><use href="#i-type"/></svg></span>글씨</button>
-   <button id="toolShape" title="도형: 영상 위를 드래그해서 그립니다"><span class="ic"><svg class="i"><use href="#i-shape"/></svg></span>도형</button>
-   <button id="toolIcon" title="아이콘: 고른 뒤 영상 위를 클릭해서 올립니다"><span class="ic"><svg class="i"><use href="#i-star"/></svg></span>아이콘</button>
-   <button id="toolMove" title="이동: 판서한 글씨·도형·아이콘·선을 클릭해서 끌어 옮깁니다"><span class="ic"><svg class="i"><use href="#i-move"/></svg></span>이동</button>
-   </div>
-   <select id="penStyle" class="sub" title="펜 종류"><option value="pen">실선 펜</option><option value="dash">점선 펜</option></select>
-   <select id="shapeKind" class="sub" title="도형 종류"><option value="line">선</option><option value="arrow">화살표</option><option value="rect">사각형</option><option value="ellipse">원</option><option value="rect-fill">사각형 채움</option><option value="ellipse-fill">원 채움</option></select>
+   <button id="toolPen" class="on" aria-description="펜: 영상 위를 드래그하면 판서"><svg class="i"><use href="#i-pen"/></svg><span class="lb">펜</span></button>
+   <button id="toolHl" aria-description="형광펜: 반투명한 굵은 선으로 강조합니다"><svg class="i"><use href="#i-hl"/></svg><span class="lb">형광펜</span></button>
+   <button id="toolEraser" aria-description="지우개: 지나간 판서를 지웁니다 (영상은 지워지지 않습니다)"><svg class="i"><use href="#i-eraser"/></svg><span class="lb">지우개</span></button>
+   <button id="toolText" aria-description="글씨: 영상 위를 클릭하고 키보드로 입력, Enter로 확정"><svg class="i"><use href="#i-type"/></svg><span class="lb">글씨</span></button>
+   <button id="toolShape" aria-description="도형: 영상 위를 드래그해서 그립니다"><svg class="i"><use href="#i-shape"/></svg><span class="lb">도형</span></button>
+   <button id="toolIcon" aria-description="아이콘: 고른 뒤 영상 위를 클릭해서 올립니다"><svg class="i"><use href="#i-star"/></svg><span class="lb">아이콘</span></button>
+   <button id="toolMove" aria-description="이동: 판서한 글씨·도형·아이콘·선을 클릭해서 끌어 옮깁니다"><svg class="i"><use href="#i-move"/></svg><span class="lb">이동</span></button>
    <hr>
-   <label class="cap">색</label>
-   <div class="sw" id="swatches">
+   <button id="penOpt" aria-haspopup="dialog"><i id="penDot"></i><span class="lb">색 · 굵기 · 크기<span class="staff-tool"> · 배경</span></span></button>
+   <hr>
+   <button id="palShot" aria-description="지금 화면(영상+판서)을 캡처해 저장"><svg class="i"><use href="#i-shot"/></svg><span class="lb">캡처 저장</span></button>
+   <button id="palCopy" aria-description="지금 화면(영상+판서)을 캡처해 클립보드로 복사"><svg class="i"><use href="#i-copy"/></svg><span class="lb">캡처 복사</span></button>
+   <hr class="staff-tool">
+   <button id="clear" class="staff-tool" aria-description="판서 전체 지우기"><svg class="i"><use href="#i-trash"/></svg><span class="lb">판서 모두 지우기</span></button>
+   <div id="penPop" role="dialog" aria-label="펜 설정" hidden>
+    <div class="sw" id="swatches">
     <i data-c="#ff3b30" style="background:#ff3b30" title="빨강"></i><i data-c="#111111" style="background:#111111" title="검정"></i>
     <i data-c="#ffffff" style="background:#ffffff" title="흰색"></i><i data-c="#ffcc00" style="background:#ffcc00" title="노랑"></i>
-    <i data-c="#2563eb" style="background:#2563eb" title="파랑"></i><i data-c="#16a34a" style="background:#16a34a" title="초록"></i></div>
-   <input id="color" type="color" value="#ff3b30" title="색 직접 고르기">
-   <hr>
-   <label class="cap" title="펜·형광펜·지우개·도형의 선 굵기">굵기</label>
-   <select id="penW" title="선 굵기"><option value=".6">가늘게</option><option value="1" selected>보통</option><option value="2">굵게</option><option value="4">아주 굵게</option></select>
-   <hr>
-   <label class="cap" title="글씨와 아이콘 크기">크기</label>
-   <select id="txtSize" title="글씨·아이콘 크기"><option value=".024">작게</option><option value=".032" selected>보통</option><option value=".05">크게</option><option value=".08">아주 크게</option></select>
-   <hr>
-   <label class="cap">배경</label>
-   <select id="boardBg" title="판서 배경: 영상 위에 쓰거나, 빈 칠판에 쓰기"><option value="video">영상</option><option value="white">흰색</option><option value="green">칠판</option><option value="black">검정</option><option value="grid">모눈</option></select>
-   <hr>
-   <label class="cap">캡처</label>
-   <div class="tools"><button id="palShot" title="지금 화면(영상+판서)을 캡처해 저장"><span class="ic"><svg class="i"><use href="#i-shot"/></svg></span>저장</button>
-   <button id="palCopy" title="지금 화면(영상+판서)을 캡처해 클립보드로 복사"><span class="ic"><svg class="i"><use href="#i-copy"/></svg></span>복사</button></div>
-   <hr>
-   <label class="cap">편집</label>
-   <button id="clear" title="판서 전체 지우기"><span class="ic"><svg class="i"><use href="#i-trash"/></svg></span>지우기</button>
+    <i data-c="#2563eb" style="background:#2563eb" title="파랑"></i><i data-c="#16a34a" style="background:#16a34a" title="초록"></i>
+     <input id="color" type="color" value="#ff3b30" title="색 직접 고르기"></div>
+    <select id="penStyle" class="sub" title="펜 종류"><option value="pen">실선 펜</option><option value="dash">점선 펜</option></select>
+    <select id="shapeKind" class="sub" title="도형 종류"><option value="line">선</option><option value="arrow">화살표</option><option value="rect">사각형</option><option value="ellipse">원</option><option value="rect-fill">사각형 채움</option><option value="ellipse-fill">원 채움</option></select>
+    <label title="펜·형광펜·지우개·도형의 선 굵기">굵기<select id="penW" title="선 굵기"><option value=".6">가늘게</option><option value="1" selected>보통</option><option value="2">굵게</option><option value="4">아주 굵게</option></select></label>
+    <label>크기<select id="txtSize" title="글씨·아이콘 크기"><option value=".024">작게</option><option value=".032" selected>보통</option><option value=".05">크게</option><option value=".08">아주 크게</option></select></label>
+    <label class="staff-tool">배경<select id="boardBg" class="staff-tool" title="판서 배경: 영상 위에 쓰거나, 빈 칠판에 쓰기"><option value="video">영상</option><option value="white">흰색</option><option value="green">칠판</option><option value="black">검정</option><option value="grid">모눈</option></select></label>
+    <span class="hint" id="toolHint">영상 위를 드래그하면 판서</span></div>
   </div>
   <div id="iconPick" role="listbox" aria-label="아이콘 고르기"></div>
   <div id="stageCol"><div id="stage"><video id="remote" autoplay playsinline></video>
    <video id="local" autoplay muted playsinline style="display:none"></video>
    <div id="boardBgLayer"></div><video id="shareV" autoplay playsinline></video><span id="shareTag"></span>
-   <canvas id="overlay"></canvas><div id="badges" aria-live="polite"><span id="bPub">송출 중</span><span id="bRec">녹화 중</span></div><div id="waiting">강사의 화면 송출을 기다리는 중입니다…<small>강사가 송출을 시작하면 자동으로 나타납니다.</small><small id="waitMore" hidden>계속 안 나오면: 강의실 이름이 강사와 같은지 확인하고, 그래도 안 되면 강사에게 영상 서버(MediaMTX) 실행 여부를 확인해 달라고 하세요.</small></div></div>
-  <div id="studentBar" class="student-only"><button id="shareBtn"><svg class="i"><use href="#i-share"/></svg>내 화면 공유 요청</button><span id="shareStatus">강의자가 허용하면 내 화면을 모두에게 보여 줄 수 있습니다</span></div>
+   <canvas id="overlay"></canvas><div id="dvr"><video id="dvrV" playsinline></video><video id="dvrV2" playsinline></video><canvas id="dvrC"></canvas><span id="dvrTag">지난 부분 보는 중</span></div><div id="badges" aria-live="polite"><span id="bPub">송출 중</span><span id="bRec">녹화 중</span></div><div id="waiting"><span class="big"><svg class="i"><use href="#i-monitor"/></svg></span><b>강의가 곧 시작됩니다</b><small>강의자가 송출을 시작하면 자동으로 나타납니다.</small><small id="waitMore" hidden>계속 안 나오면: 강의실 이름이 강사와 같은지 확인하고, 그래도 안 되면 강사에게 영상 서버(MediaMTX) 실행 여부를 확인해 달라고 하세요.</small><a id="waitReplay" class="replayTo" target="_blank" hidden><svg class="i"><use href="#i-play"/></svg>지난 강의 다시보기</a></div><button id="fsBtn" title="전체 화면 (F)" aria-label="전체 화면"><svg class="i"><use href="#i-full"/></svg></button></div>
+  <div id="dvrBar" hidden><button id="dvrPlay" disabled>일시정지</button><input id="dvrSeek" type="range" min="0" max="0" value="0" step="any" aria-label="지난 부분으로 이동" title="끌어서 지난 부분을 다시 봅니다. 나에게만 적용됩니다"><span id="dvrTime"></span><button id="dvrLive" class="live">● 실시간</button></div>
+  <div id="studentBar" class="student-only">
+   <div class="grp"><button id="handBtn" title="강의자에게 손을 들었다고 알립니다"><svg class="i"><use href="#i-hand"/></svg>손들기</button>
+   <button id="penBtn" title="강의자가 허용하면 강의 화면에 직접 그릴 수 있습니다"></button>
+   <button id="shareBtn" title="강의자가 허용하면 내 화면을 모두에게 보여 줄 수 있습니다"></button></div>
+   <div class="grp"><button id="stSpk" class="sound" title="강의 소리를 켜고 끕니다"><svg class="i"><use href="#i-vol"/></svg>스피커</button>
+   <button id="stSnd" aria-haspopup="dialog" title="음량을 바꾸고 스피커를 확인합니다"><svg class="i"><use href="#i-set"/></svg>소리 설정</button></div>
+   <div id="stState" aria-live="polite"><span id="penStatus"></span><span id="shareStatus"></span></div>
+   <div class="grp"><a id="stReplay" class="replayTo" target="_blank" title="이 강의실의 지난 녹화를 새 탭에서 봅니다"><svg class="i"><use href="#i-play"/></svg>다시보기</a>
+   <button id="stFs" title="F 키로도 켤 수 있습니다"><svg class="i"><use href="#i-full"/></svg>전체 화면</button></div>
+   <div id="stSndPop" class="pop" role="dialog" aria-label="소리 설정" hidden></div></div>
   <div id="controls" class="teacher-only">
    <div class="grp"><button id="cam"><svg class="i"><use href="#i-cam"/></svg>카메라</button><button id="scr"><svg class="i"><use href="#i-monitor"/></svg>화면 공유</button>
-   <button id="win"><svg class="i"><use href="#i-window"/></svg>창 공유</button><button id="stopPub"><svg class="i"><use href="#i-stop"/></svg>중지</button><span id="pubState"></span></div>
-   <div class="grp"><label class="opt" title="화면/창 공유 영상 위에 내 카메라를 작게 겹쳐 송출합니다"><input type="checkbox" id="camOn" checked> 캠 오버레이</label>
-   <select id="camPos" title="캠 위치"><option value="br">우하단</option><option value="bl">좌하단</option><option value="tr">우상단</option><option value="tl">좌상단</option></select>
-   <select id="camSize" title="캠 크기"><option value="s">작게</option><option value="m" selected>보통</option><option value="l">크게</option></select></div>
-   <div class="grp"><span class="meter idle" id="meterMic" title="마이크 입력 소리 (송출 중에만 표시)"><svg class="i"><use href="#i-mic"/></svg><b><i id="mMic"></i></b></span>
-   <span class="meter idle" id="meterSys" title="화면 공유 소리 (공유 화면에 소리가 있을 때만 표시)"><svg class="i"><use href="#i-vol"/></svg><b><i id="mSys"></i></b></span></div>
-   <div class="grp recgrp"><button id="rec"><svg class="i rec"><use href="#i-rec"/></svg>녹화</button><span id="recState"></span>
-   <a href="/replay" target="_blank" style="font-size:12px">다시보기</a></div>
-   <span class="hint" id="toolHint">영상 위를 드래그하면 판서</span>
+   <button id="win"><svg class="i"><use href="#i-window"/></svg>창 공유</button><button id="stopPub"><svg class="i"><use href="#i-stop"/></svg>중지</button><span id="pubState"></span>
+   <button id="camSet" aria-haspopup="dialog" title="화면·창 공유 위에 내 카메라를 겹칠지, 어디에 놓을지 정합니다"><svg class="i"><use href="#i-pip"/></svg>캠 설정</button></div>
+   <div class="grp"><button id="micBtn" class="sound" title="내 목소리를 보낼지 정합니다. 송출 중에도 바로 바뀝니다"><svg class="i"><use href="#i-mic"/></svg><span>마이크</span><span class="meter idle" id="meterMic"><b><i id="mMic"></i></b></span></button>
+   <button id="sysBtn" class="sound" title="공유한 화면에서 나는 소리를 보낼지 정합니다"><svg class="i"><use href="#i-vol"/></svg><span>화면 소리</span><span class="meter idle" id="meterSys"><b><i id="mSys"></i></b></span></button>
+   <button id="soundBtn" aria-haspopup="dialog" title="마이크 고르기, 마이크·스피커 확인"><svg class="i"><use href="#i-set"/></svg>소리 설정</button></div>
+   <div class="grp" id="ovGrp" hidden><button id="ovBtn" aria-haspopup="dialog" title="이 컴퓨터의 화면 위에 투명 그림판을 띄웁니다. 다른 프로그램 위에도 그릴 수 있습니다"><svg class="i"><use href="#i-pen"/></svg>화면 그림판</button></div>
+   <div class="grp"><button id="rec"><svg class="i rec"><use href="#i-rec"/></svg>녹화</button><span id="recState"></span>
+   <a id="replayLink" class="replayTo" href="/replay" target="_blank"><svg class="i"><use href="#i-play"/></svg>다시보기</a></div>
+   <div class="grp" id="ytGrp"><button id="yt" aria-haspopup="dialog" title="강의 영상을 YouTube Live로도 내보냅니다"><svg class="i"><use href="#i-yt"/></svg><span id="ytLb">YouTube</span></button></div>
+   <div id="camPop" class="pop" role="dialog" aria-label="캠 설정" hidden><div class="srow"><label class="opt" title="화면/창 공유 영상 위에 내 카메라를 작게 겹쳐 송출합니다"><input type="checkbox" id="camOn" checked> 캠 오버레이</label><select id="camPos" title="캠 위치"><option value="br">우하단</option><option value="bl">좌하단</option><option value="tr">우상단</option><option value="tl">좌상단</option></select><select id="camSize" title="캠 크기"><option value="s">작게</option><option value="m" selected>보통</option><option value="l">크게</option></select></div></div>
+   <div id="ovPop" class="pop" role="dialog" aria-label="모니터 선택" hidden><b class="t">어느 모니터에 띄울까요?</b><div id="ovMap"></div></div>
+   <form id="ytForm" class="pop" role="dialog" aria-label="YouTube 송출 설정" hidden><b class="t">YouTube 송출</b>
+    <div id="ytNeed" hidden><p>먼저 서버 컴퓨터에 무료 프로그램 <b>ffmpeg</b>를 설치해 주세요. 설치하면 이 창이 저절로 바뀝니다.</p><p data-os="macos">Mac<code>brew install ffmpeg</code></p><p data-os="windows">Windows<code>winget install Gyan.FFmpeg</code>(설치한 뒤 강의 서버를 다시 켜 주세요)</p><p data-os="linux">Linux<code>sudo apt install ffmpeg</code></p></div>
+    <div id="ytSet" class="ytSet" style="display:grid;gap:10px"><input id="ytKey" type="password" aria-label="YouTube 스트림 키" autocomplete="off">
+     <p><a href="https://studio.youtube.com" target="_blank" rel="noopener" style="color:var(--accent)">유튜브 스튜디오</a> → 만들기 → 라이브 스트리밍 시작에서 <b>스트림 키</b>를 복사해 붙여 넣으세요. 카메라·화면 영상과 소리만 나가고 판서와 채팅은 나가지 않습니다.</p>
+     <label class="opt" id="ytKeepBox"><input type="checkbox" id="ytKeep"> 키 기억하기 (서버 컴퓨터에 저장)</label><button type="button" id="ytForget" hidden>저장한 키 지우기</button></div>
+    <span id="ytMsg" role="status"></span><button id="ytGo" class="go">송출 시작</button></form>
+   <div id="soundPanel" class="pop" role="dialog" aria-label="소리 설정" hidden>
+    <div class="srow"><b>마이크</b><select id="micSel" aria-label="마이크 선택"><option value="">기본 마이크</option></select><button id="micTestBtn">마이크 확인</button><span class="meter"><b><i id="mTest"></i></b></span><small id="micMsg" aria-live="polite"></small></div>
+    <div class="srow" id="spkRow"><b>스피커</b><span id="spkBox"><button id="spkBtn"></button><input id="spkVol" type="range" min="0" max="100" value="100" aria-label="음량"><button id="spkTest" title="삐 소리를 두 번 냅니다">스피커 확인</button></span></div></div>
   </div>
   </div></div>
  </div>
  <aside class="side">
+  <div id="fsHead"><span>투명도</span><input id="fsAlpha" type="range" min="0" max="80" value="30" aria-label="채팅 창 투명도"><button id="fsChatX">닫기</button></div>
   <nav id="tabs" role="tablist">
    <button data-tab="chat" class="on">채팅</button><button data-tab="qa">질문</button>
    <button data-tab="act">퀴즈·설문</button><button data-tab="shot">스크린샷</button><button data-tab="who">참여자</button>
@@ -348,34 +533,63 @@ pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;white-space:
     <input id="svOpts" type="text" placeholder="선택지 (쉼표 구분, 최대 6개)" style="margin-top:6px">
     <label style="font-size:12px;color:var(--muted)"><input id="svAnon" type="checkbox" checked> 익명 투표</label>
     <div class="row"><button id="svStart">발행</button><button id="svEnd" class="ghost">종료</button></div></div>
-   <div class="teacher-only"><button id="pollSave" class="ghost" title="끝난 퀴즈·설문 결과를 CSV 파일로 저장 (엑셀에서 열림)">결과 저장 (CSV)</button></div>
+   <div class="teacher-only"><button id="pollSave" class="ghost" title="끝난 퀴즈·설문 결과를 CSV 파일로 저장 (엑셀에서 열림)">결과 저장 (CSV)</button> <button id="pollLog" class="ghost">지난 결과 보기</button></div>
    <h4>코드 스니펫</h4><div id="snips"></div>
    <div class="teacher-only"><textarea id="snipText" rows="3" placeholder="공유할 코드"></textarea>
     <div class="row"><button id="snipSend">전송</button></div></div></section>
   <section data-tab="shot"><button id="shotBtn" title="지금 화면(영상+판서)을 이미지로 저장"><svg class="i"><use href="#i-shot"/></svg>스크린샷 저장</button> <button id="shotCopyBtn" class="ghost" title="지금 화면(영상+판서)을 이미지로 클립보드에 복사"><svg class="i"><use href="#i-shot"/></svg>캡처 → 클립보드</button>
    <div id="shots"><small id="shotsEmpty" class="empty">저장한 스크린샷이 여기에 표시됩니다</small></div></section>
   <section data-tab="who">
+   <div class="teacher-only"><button id="logBtn" class="ghost">수업 기록 · 출석부</button></div>
+   <div class="teacher-only"><h4>가입 승인</h4><button id="accAll" class="ghost" hidden>모두 승인</button><div id="accPending" class="empty">기다리는 사람이 없습니다</div></div>
    <div class="teacher-only"><h4>화면 공유 요청</h4><div id="shareAdmin" class="empty">요청이 없습니다</div></div>
-   <h4>접속자</h4><ul id="members"></ul></section>
+   <div class="teacher-only"><h4>판서 허용</h4><div id="penAdmin" class="empty">요청이 없습니다</div></div>
+   <div class="teacher-only"><h4>디스코드 채팅 가져오기</h4><div id="dcBox">
+    <p id="dcMsg" role="status"></p>
+    <select id="dcCh" aria-label="가져올 디스코드 채널" hidden></select>
+    <div class="row" id="dcTok"><input id="dcToken" type="password" placeholder="디스코드 봇 토큰" autocomplete="off"><button id="dcGo">연결</button></div>
+    <button id="dcOff" class="ghost" hidden>봇 연결 끊기</button>
+    <details id="dcHow"><summary>봇 준비 방법</summary><ol><li><a href="https://discord.com/developers/applications" target="_blank" rel="noopener" style="color:var(--accent)">디스코드 개발자 페이지</a>에서 앱을 만듭니다.</li><li><b>Bot</b>에서 <b>Message Content Intent</b>를 켭니다.</li><li>같은 화면에서 토큰을 만들어 위 칸에 붙여 넣습니다.</li><li><b>OAuth2</b>에서 <b>bot</b>과 <b>View Channels</b> 권한을 골라 만든 주소로 봇을 서버에 초대합니다.</li></ol></details></div></div>
+   <div class="teacher-only"><h4>채팅 웹훅</h4>
+    <input id="whUrl" type="text" placeholder="https://... (공개 채팅을 이 주소로 전달)">
+    <div class="row"><select id="whFmt"><option value="json">JSON</option><option value="discord">Discord</option><option value="slack">Slack</option></select>
+    <button id="whSave">저장</button><button id="whOff" class="ghost">해제</button></div>
+    <small id="whState" style="color:var(--muted)"></small></div>
+   <h4>접속자</h4><ul id="members"></ul>
+   <details class="acc teacher-only"><summary>수강생 계정 관리</summary><input id="accFind" type="text" placeholder="이름·아이디로 찾기"><div id="accList" class="empty"></div></details></section>
   </div>
  </aside>
 </main>
+<div id="log" role="dialog" aria-modal="true" aria-labelledby="logTitle"><div class="card">
+ <h3><span id="logTitle">수업 기록</span><button id="logAll" title="모든 수업의 출석을 표 하나로 저장합니다">전체 출석부 (CSV)</button><button id="logClose">닫기 (Esc)</button></h3>
+ <div class="cols"><div id="logList"></div><div id="logBody"></div></div></div></div>
 <div id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="card">
  <h3 id="helpTitle">도움말 <button id="helpClose" type="button">닫기 (Esc)</button></h3>
  <p class="lead">자세한 내용은 사용 설명서(<code>docs/manual.md</code>)에 있습니다.</p>
  <details open class="h-student"><summary>수강생: 이렇게 사용하세요</summary><ul>
   <li>강사가 송출을 시작하면 영상이 자동으로 나타납니다. 소리가 없으면 화면을 한 번 클릭하세요.</li>
   <li><b>채팅</b>: 받는 사람을 고르면 귓속말입니다. 클립 버튼이나 드래그로 파일(20MB까지)도 보낼 수 있습니다.</li>
-  <li><b>질문</b> 탭에서 질문을 올리고, 손들기 버튼으로 강사에게만 알릴 수 있습니다.</li>
+  <li><b>전체 화면</b>: 영상 아래 버튼이나 <b>F</b> 키. 채팅을 영상 위에 겹쳐 볼 수 있고 <b>Esc</b>로 끝냅니다.</li>
+  <li><b>다시보기</b>: 이 강의실의 지난 녹화를 새 탭에서 봅니다. 강의 화면은 그대로 유지됩니다.</li>
+  <li>오른쪽 위 <b>내 이름</b>을 누르면 비밀번호를 바꾸거나 로그아웃합니다.</li>
+  <li><b>듀얼 화면</b>: 다른 컴퓨터에서 같은 아이디로 같은 강의실에 들어오면 한쪽은 영상, 다른 쪽은 채팅·질문·퀴즈로 나뉩니다. 오른쪽 위 <b>화면 2개</b>에서 서로 바꾸고, 복사한 글과 이미지도 주고받습니다.</li>
+  <li><b>질문</b> 탭에서 질문을 올리고, 영상 아래 <b>손들기</b>로 강사에게만 알릴 수 있습니다.</li>
   <li><b>퀴즈·설문</b>: 강사가 발행하면 이 탭에서 선택합니다. 실명 설문은 강사에게 내 선택이 보입니다.</li>
-  <li><b>내 화면 공유 요청</b>: 요청하면 강사가 허용할 때 내 화면을 모두에게 보여 줄 수 있습니다.</li>
+  <li><b>판서 요청</b>: 강사가 허용하면 강의 화면에 직접 그릴 수 있습니다.</li>
+  <li><b>되돌려 보기</b>: 강사가 녹화 중이면 영상 아래 슬라이더로 지난 부분을 볼 수 있습니다. 나에게만 적용되고, <b>실시간으로</b>를 누르면 돌아옵니다.</li>
+  <li><b>화면 공유 요청</b>: 요청하면 강사가 허용할 때 내 화면을 모두에게 보여 줄 수 있습니다.</li>
  </ul></details>
  <details open class="h-staff"><summary>강의자: 이렇게 사용하세요</summary><ul>
+  <li>수강생이 가입하면 <b>참여자</b> 탭에서 <b>승인</b>합니다. 같은 탭 아래 <b>수강생 계정 관리</b>에서 정지하거나 비밀번호를 초기화합니다.</li>
   <li>영상 아래 <b>카메라 / 화면 공유 / 창 공유</b>로 송출합니다. 송출·녹화 중에는 영상 오른쪽 위에 빨간 배지가 표시됩니다.</li>
-  <li>영상 위를 드래그하면 판서합니다. 왼쪽 팔레트에서 도구·색·굵기·배경(영상/흰색/칠판/검정/모눈)을 고릅니다.</li>
+  <li>영상 위를 드래그하면 판서합니다. 왼쪽에서 도구를 고르고, 색 동그라미를 누르면 색·굵기·크기·배경(영상/흰색/칠판/검정/모눈)을 바꿉니다.</li>
   <li><b>녹화</b>는 판서·퀴즈·질문을 기록합니다. 송출 직후에 눌러야 영상과 시각이 잘 맞습니다. <b>다시보기</b>에서 확인합니다.</li>
-  <li><b>퀴즈·설문</b> 탭에서 발행하고, 끝나면 CSV로 저장합니다. 수강생 화면 공유 요청은 <b>참여자</b> 탭에서 허용합니다.</li>
-  <li>카메라가 필요 없으면 <b>캠 오버레이</b> 체크를 끄고 화면 공유를 시작하세요.</li>
+  <li><b>퀴즈·설문</b> 탭에서 발행하고, 끝나면 CSV로 저장합니다. 지난 결과와 출석은 <b>참여자 → 수업 기록</b>에 있습니다. 수강생 화면 공유 요청은 <b>참여자</b> 탭에서 허용합니다.</li>
+  <li>수강생 판서: <b>참여자</b> 탭에서 요청을 허용하거나, 접속자 이름 옆 <b>판서 허용</b>을 누릅니다. <b>회수</b>하면 바로 멈춥니다.</li>
+  <li><b>마이크 / 화면 소리</b> 버튼으로 각각 켜고 끕니다. <b>소리 설정</b>에서 마이크를 고르고 마이크·스피커를 확인합니다.</li>
+  <li><b>화면 그림판</b>: 서버 PC에서 접속했을 때 보입니다. 모니터가 여러 대면 고를 수 있고, 다른 프로그램 화면 위에 바로 그립니다.</li>
+  <li><b>전체 화면</b>: 영상 오른쪽 아래 버튼이나 <b>F</b> 키. 채팅을 영상 위에 겹쳐 보고, <b>Esc</b>로 끝냅니다.</li>
+  <li>카메라가 필요 없으면 <b>캠 설정</b>에서 <b>캠 오버레이</b> 체크를 끄고 화면 공유를 시작하세요.</li>
  </ul></details>
  <details><summary>영상이 안 나와요</summary><ul>
   <li>강사가 먼저 송출을 시작했는지, 강의실(방) 이름이 같은지 확인하세요.</li>
@@ -385,7 +599,7 @@ pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;white-space:
  <details class="h-staff"><summary>카메라·화면 공유가 안 돼요</summary><ul>
   <li>브라우저는 <code>https</code> 또는 <code>localhost</code> 주소에서만 카메라·화면 공유를 허용합니다. 서버 PC에서 <code>http://localhost:포트</code>로 접속하세요.</li>
   <li>주소창 자물쇠에서 카메라·마이크를 허용하세요. macOS는 시스템 설정 → 개인정보 보호 및 보안 → 화면 및 시스템 오디오 녹화에서 브라우저를 허용해야 합니다.</li>
-  <li><code>송출 실패 (403)</code>이면 강의자 탭이 아니라 수강생 탭으로 로그인한 것입니다. 다시 로그인하세요.</li>
+  <li><code>송출 실패 (403)</code>이면 수강생 계정으로 로그인한 것입니다. 강의자 계정으로 다시 로그인하세요.</li>
  </ul></details>
  <details><summary>화면 구성</summary><ul>
   <li>오른쪽 탭: 채팅 / 질문 / 퀴즈·설문 / 스크린샷 / 참여자. 새 소식이 있으면 탭에 빨간 점이 뜹니다.</li>
@@ -393,23 +607,61 @@ pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;white-space:
  </ul></details>
 </div></div>
 <footer class="credit">Produced by yundo</footer>
+<div id="fsFeed" aria-live="polite"></div>
+<div id="fsBar" role="toolbar" aria-label="전체 화면 조작"><button id="fsMic" class="sound teacher-only"><svg class="i"><use href="#i-mic"/></svg>마이크</button><button id="fsHand" class="student-only"><svg class="i"><use href="#i-hand"/></svg>손들기</button><button id="fsPen" class="student-only"></button><button id="fsChat"><svg class="i"><use href="#i-chat"/></svg>채팅</button><button id="fsExit" title="Esc 또는 F"><svg class="i"><use href="#i-unfull"/></svg>나가기</button></div>
 <div id="lightbox"><img id="lbImg" alt=""><span id="lbName"></span></div>
+<div id="clipCard" role="status" hidden></div>
 <div id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
-let ws,role,drawing=false,last=null,MEDIA="http://"+location.hostname+":8889";
-let ROOM="",TOKEN="",NAME="",staff=false,pc=null,stream=null,resource=null;
-let mode="student";try{mode=localStorage.mode==="staff"?"staff":"student"}catch(e){}
-function setMode(m){mode=m;$("login").dataset.mode=m;
- document.querySelectorAll("#modeTabs button").forEach(b=>b.classList.toggle("on",b.dataset.mode===m));
- $("nameLabel").textContent=m==="staff"?"강의자 아이디":"이름";$("name").placeholder=m==="staff"?"강의자 아이디":"홍길동";
- $("modeHint").textContent=m==="staff"?"강의자에게 발급된 아이디와 비밀번호로 입장합니다.":"이름만 입력하면 입장할 수 있습니다.";
- $("pw").required=m==="staff";$("err").textContent="";try{localStorage.mode=m}catch(e){}}
-document.querySelectorAll("#modeTabs button").forEach(b=>b.onclick=()=>setMode(b.dataset.mode));setMode(mode);
-$("login").onsubmit=async e=>{e.preventDefault();
- const r=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:$("name").value,password:mode==="staff"?$("pw").value:"",kind:mode})});
- if(!r.ok){let m="입장하지 못했습니다.";try{m=(await r.json()).detail||m}catch(e){}$("err").textContent=m;return}
- const {token,role:rl}=await r.json();role=rl;start(token)};
+let ws,role,drawing=false,last=null,SV=window.LECTURE_SERVER||location.origin,SVU=new URL(SV),MEDIA="http://"+SVU.hostname+":8889",PLAYBACK="http://"+SVU.hostname+":9996"; // SV: 강의 서버 주소(앱은 화면이 앱 안에 있어 따로 알려 준다) / 실시간 영상 / 녹화 재생
+let ROOM="",TOKEN="",NAME="",MYID="",staff=false,pc=null,stream=null,resource=null;
+// ---- 로그인 / 가입 신청 / 첫 강의자 만들기 / 임시 비밀번호 바꾸기 / 승인 기다리기 ----
+const MODES={login:["로그인","로그인","","처음이세요? 가입하기"],signup:["가입하기","가입 신청","강의자가 승인하면 바로 입장합니다.","이미 계정이 있어요"],
+ setup:["강의자 계정 만들기","만들고 시작하기","처음 한 번만 만듭니다. 이 컴퓨터에서만 할 수 있습니다.",""],
+ change:["새 비밀번호 정하기","바꾸고 입장","강의자가 비밀번호를 초기화했습니다. 새 비밀번호를 정해 주세요.","처음으로"],
+ wait:["승인을 기다리는 중","","강의자에게 가입 신청을 보냈습니다. 승인되면 자동으로 입장합니다. 이 화면을 그대로 두세요.","그만 기다리기"]};
+let mode="login",waitTimer=0,setupNeeded=false;
+function setMode(m,hint){mode=m;clearInterval(waitTimer);$("login").dataset.mode=m;const [t,go,h,swap]=MODES[m];
+ $("loginTitle").textContent=t;$("loginGo").textContent=go;$("modeHint").textContent=hint??h;$("modeSwap").textContent=swap;$("modeSwap").hidden=!swap;$("err").textContent="";
+ if((m==="signup"||m==="setup")&&!window.isSecureContext)$("modeHint").textContent+=" 다른 곳에서 쓰지 않는 비밀번호로 정해 주세요.";
+ $("pw").placeholder=m==="login"?"":"8자 이상";$("pw").autocomplete=m==="login"?"current-password":"new-password";$("pw2").value=$("npw").value=""}
+$("modeSwap").onclick=()=>setMode(mode==="login"?"signup":"login");
+async function api(path,body){try{const r=await fetch(SV+path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ return{ok:r.ok,...await r.json().catch(()=>({}))}}catch(e){return{ok:false,detail:"서버에 연결하지 못했습니다."}}}
+const cred=()=>({id:$("uid").value,password:$("pw").value});
+async function enter(extra){const r=await api("/api/login",{...cred(),...extra});
+ if(r.ok){$("pw").value=$("pw2").value=$("npw").value="";start(r);return true}
+ if(r.code==="pending"){if(mode!=="wait"){setMode("wait");waitTimer=setInterval(()=>enter(),5000)}} // 승인되면 저절로 들어간다
+ else if(r.code==="change")setMode("change");
+ else{if(mode==="wait")setMode("login");$("err").textContent=r.detail||"로그인하지 못했습니다."}
+ return false}
+$("login").onsubmit=async e=>{e.preventDefault();const bad=m=>{$("err").textContent=m};$("err").textContent="";
+ const go=$("loginGo");if(go.disabled||mode==="wait")return;
+ if(!$("uid").value.trim()||!$("pw").value)return bad("아이디와 비밀번호를 입력해 주세요.");
+ if(mode!=="login"&&$(mode==="change"?"npw":"pw").value!==$("pw2").value)return bad("비밀번호가 서로 다릅니다.");
+ go.disabled=true;
+ try{if(mode==="signup"||mode==="setup"){const r=await api("/api/"+mode,{...cred(),name:$("nick").value});if(!r.ok)return bad(r.detail||"처리하지 못했습니다.")}
+  await enter(mode==="change"?{newPassword:$("npw").value}:{})}
+ finally{go.disabled=false}};
+// 새로고침해도 이 탭에서는 로그인이 유지된다(탭을 닫으면 지워진다)
+const SS={get(){try{return JSON.parse(sessionStorage.session||"null")}catch(e){return null}},set(v){try{v?sessionStorage.session=JSON.stringify(v):delete sessionStorage.session}catch(e){}}};
+function logout(why){leaving=true;SS.set(null);try{why?sessionStorage.why=why:delete sessionStorage.why}catch(e){}location.reload()}
+let leaving=false;
+(async()=>{setMode("login");let why="";try{why=sessionStorage.why||"";delete sessionStorage.why}catch(e){}if(why)$("err").textContent=why;
+ const s=SS.get();if(s){const r=await fetch(SV+"/api/me?token="+encodeURIComponent(s.token)).catch(()=>null);
+  if(r&&r.ok&&!TOKEN){$("room").value=s.room;return start({...await r.json(),token:s.token})}if(r&&r.status===401)SS.set(null)}
+ const r=await fetch(SV+"/api/setup").then(r=>r.json()).catch(()=>null);if(!r||!r.needed||TOKEN)return;
+ if(r.here)setMode("setup");else setMode("login","아직 강의자 계정이 없습니다. 서버를 켠 컴퓨터에서 먼저 만들어 주세요.")})();
+// ---- 작은 창: 버튼으로 열고, 바깥을 누르거나 Esc로 닫는다 ----
+function popup(btn,panel,{open,close}={}){
+ const shut=()=>{if(panel.hidden)return;panel.hidden=true;btn.classList.remove("open");btn.setAttribute("aria-expanded",false);close&&close()};
+ const show=()=>{panel.hidden=false;btn.classList.add("open");btn.setAttribute("aria-expanded",true);
+  if(panel.classList.contains("pop")){const w=panel.parentElement;panel.style.left="0";panel.style.left=Math.max(4,Math.min(btn.getBoundingClientRect().left-w.getBoundingClientRect().left-8,w.clientWidth-panel.offsetWidth-4))+"px"}
+  open&&open()};
+ document.addEventListener("pointerdown",e=>{if(!panel.contains(e.target)&&!btn.contains(e.target))shut()},true);
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){shut();btn.focus()}});
+ return{show,shut,toggle:()=>panel.hidden?show():shut()}}
 // ---- 테마(자동/밝게/어둡게)와 사이드 탭 ----
 const THEMES=["auto","light","dark"],THEME_ICON={auto:"auto",light:"sun",dark:"moon"};
 function applyTheme(t){const r=document.documentElement;t==="auto"?r.removeAttribute("data-theme"):r.setAttribute("data-theme",t);
@@ -422,24 +674,118 @@ function showTab(n){curTab=n;document.querySelectorAll("#tabs button").forEach(b
  document.querySelectorAll(".side section").forEach(x=>x.classList.toggle("on",x.dataset.tab===n))}
 document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 function ping(n){if(quiet||n===curTab)return;const b=document.querySelector(`#tabs [data-tab="${n}"]`);b&&b.classList.add("dot")}
-function start(token){
- try{localStorage.lastName=$("name").value}catch(e){}
+function start({token,role:rl,name,id}){
+ role=rl;NAME=name;MYID=id;TOKEN=token;ROOM=$("room").value.trim()||"class1";SS.set({token,room:ROOM});
  $("login").style.display="none";setTimeout(()=>{quiet=false},1500);document.querySelector("main").style.display="grid";
  staff=role==="teacher"||role==="admin";
- $("who").textContent=`${NAME=$("name").value} · ${{teacher:"강사",admin:"관리자"}[role]||"수강생"}`;
- ROOM=$("room").value;TOKEN=token;$("roomLabel").textContent="· "+ROOM;
+ $("who").textContent=`${NAME} · ${{teacher:"강사",admin:"관리자"}[role]||"수강생"}`;$("roomLabel").textContent="· "+ROOM;
+ document.querySelectorAll(".replayTo").forEach(a=>a.href="/replay#"+new URLSearchParams({token,room:ROOM}));$("waitReplay").hidden=staff;
  $("help").dataset.role=staff?"staff":"student";
- if(!staff)document.querySelectorAll(".student-only").forEach(e=>e.classList.remove("student-only"));
+ if(!staff){document.querySelectorAll(".student-only").forEach(e=>e.classList.remove("student-only"));$("stSndPop").append($("spkBox"))}
  if(staff){document.querySelectorAll(".teacher-only").forEach(e=>e.classList.remove("teacher-only"));
-  $("local").style.display="block";$("remote").style.display="none";$("stage").classList.add("staff");$("waiting").textContent=window.isSecureContext?"카메라·화면 공유·창 공유를 눌러 송출을 시작하세요":"이 주소(http://IP)에서는 브라우저가 카메라·화면 공유를 막습니다. 서버 PC에서 http://localhost:"+(location.port||80)+" 로 접속하세요";$("waiting").classList.add("show")}
+  $("local").style.display="block";$("remote").style.display="none";$("stage").classList.add("staff");$("waiting").textContent=window.isSecureContext?"카메라·화면 공유·창 공유를 눌러 송출을 시작하세요":"이 주소(http://IP)에서는 브라우저가 카메라·화면 공유를 막습니다. 서버 PC에서 http://localhost:"+(location.port||80)+" 로 접속하세요";$("waiting").classList.add("show");ytSync();dcLoad();whInit();ovInit();accLoad()}
  else startWatch();
- const proto=location.protocol==="https:"?"wss":"ws";
- ws=new WebSocket(`${proto}://${location.host}/ws/${ROOM}?token=${token}`);
- ws.onmessage=e=>on(JSON.parse(e.data))}
+  ws=new WebSocket(`${SV.replace(/^http/,"ws")}/ws/${ROOM}?token=${token}&dev=${DEV}`);
+ ws.onmessage=e=>on(JSON.parse(e.data));
+ ws.onclose=()=>{if(!leaving)setTimeout(()=>{if(!leaving)toast("서버와 연결이 끊겼습니다. 새로고침해 주세요")},1500)}}
+addEventListener("pagehide",()=>{leaving=true});
+// ---- 듀얼 화면: 같은 아이디로 들어온 두 컴퓨터의 역할은 서버가 정한다(수강생만) ----
+const DEV=(()=>{const mk=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,"0")).join("");try{return localStorage.dev||(localStorage.dev=mk())}catch(e){return mk()}})(); // 이 컴퓨터(브라우저)의 번호
+const dual={screens:1,role:"",off:false,wait:0,muted:false};
+function onDual(p){const had=dual.screens>1;dual.screens=p.screens;dual.off=p.off;clearTimeout(dual.wait);dualDraw();
+ // 다른 컴퓨터가 새로고침하는 동안 화면이 왔다 갔다 하지 않게, 혼자 남으면 잠깐 기다렸다가 되돌린다
+ if(p.screens<2&&dual.role)dual.wait=setTimeout(()=>{dualRole("");dualDraw();toast("다른 컴퓨터가 나가서 전체 화면 구성으로 돌아왔습니다")},4000);
+ else{const was=dual.role;dualRole(p.role);dualDraw();
+  if(p.role!==was)toast(p.role==="video"?"두 화면으로 나눴습니다. 이 컴퓨터는 강의 영상입니다":p.role==="chat"?"두 화면으로 나눴습니다. 이 컴퓨터는 채팅·질문·퀴즈입니다":"화면을 나누지 않습니다")}
+ if(p.screens<2){dualPop.shut();clipCardHide()}else if(!had&&!p.role)toast("다른 컴퓨터에서도 같은 아이디로 들어와 있습니다")}
+function dualRole(r){if(r===dual.role)return;const old=dual.role;dual.role=r;commitText();
+ document.body.classList.toggle("dual-video",r==="video");document.body.classList.toggle("dual-chat",r==="chat");
+ if(r==="chat"){if(dvr.on)dvrLive();if(curTab==="shot")showTab("chat");dual.muted=spk.on;spk.on=false} // 소리는 영상 쪽에서만 난다
+ else if(old==="chat"&&dual.muted)spk.on=true;
+ if(r==="video")fsChat(false);
+ applySound();fit();if(dvr.on)dvrPaint();$("chat").scrollTop=$("chat").scrollHeight}
+function dualDraw(){$("dualBtn").hidden=dual.screens<2;$("dualBtn").textContent=`화면 ${dual.screens}개`;
+ $("dualSay").textContent=dual.role==="video"?"이 컴퓨터: 강의 영상 · 다른 컴퓨터: 채팅·질문·퀴즈":dual.role==="chat"?"이 컴퓨터: 채팅·질문·퀴즈 · 다른 컴퓨터: 강의 영상":dual.off?"나누지 않고 모두 전체 구성으로 보고 있습니다.":"이미 두 컴퓨터가 나눠 쓰고 있어, 이 컴퓨터는 전체 구성으로 보입니다.";
+ $("dualSwap").hidden=dual.off;$("dualOff").textContent=dual.off?"화면 나누기":"나누지 않기"}
+const dualPop=popup($("dualBtn"),$("dualPop"),{open:()=>{$("dualBtn").classList.remove("dot");clipCardHide()}});$("dualBtn").onclick=()=>dualPop.toggle();
+$("dualSwap").onclick=()=>send("DUAL_SWAP");$("dualOff").onclick=()=>send("DUAL_OFF",{off:!dual.off});
+// ---- 클립보드: 브라우저마다 막는 것이 달라 읽고 쓰는 일을 여기에만 둔다(나중에 앱에서는 이 부분만 바꾼다) ----
+const CB={
+ canRead:!!(navigator.clipboard&&navigator.clipboard.read),canImage:!!(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem), // 둘 다 https 또는 localhost에서만 된다
+ async writeText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){} // http 주소에서는 옛 방식으로 복사한다
+  const a=document.createElement("textarea"),f=document.activeElement;a.value=t;a.readOnly=true;a.style.cssText="position:fixed;top:0;left:0;opacity:0";document.body.append(a);a.select();a.setSelectionRange(0,t.length);
+  let ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();f&&f.focus&&f.focus();return ok},
+ async writeImage(png){try{await navigator.clipboard.write([new ClipboardItem({"image/png":png})]);return true}catch(e){return false}}, // png: Blob 또는 Blob을 주는 Promise(Safari는 누른 순간 바로 불러야 한다)
+ async read(){for(const it of await navigator.clipboard.read()){if(it.types.includes("text/plain")){const t=await(await it.getType("text/plain")).text();if(t.trim())return t}
+   const im=it.types.find(x=>x.startsWith("image/"));if(im)return it.getType(im)}return null},
+ fromPaste(e){const d=e.clipboardData;if(!d)return null;const t=d.getData("text/plain");return t.trim()?t:[...d.files].find(f=>f.type.startsWith("image/"))||null}};
+async function copyText(t){toast(await CB.writeText(t)?"복사했습니다":"복사하지 못했습니다. 글을 직접 선택해 복사해 주세요")}
+// ---- 클립보드 공유: 붙여 넣으면 같은 아이디의 다른 컴퓨터로 보낸다. 서버는 저장하지 않고 마지막 5개만 잠시 들고 있다 ----
+let clips=[],clipHide=0;
+const clipUrl=c=>`${SV}/api/clip/${encodeURIComponent(ROOM)}/${c.id}?token=${encodeURIComponent(TOKEN)}`;
+async function clipSend(v){if(!v)return toast("보낼 글이나 이미지가 없습니다");if(v.size>10485760)return toast("이미지는 10MB까지 보낼 수 있습니다");
+ const text=typeof v==="string";
+ try{const r=await fetch(`${SV}/api/clip/${encodeURIComponent(ROOM)}?token=${encodeURIComponent(TOKEN)}&dev=${DEV}`,{method:"POST",headers:{"Content-Type":text?"text/plain;charset=utf-8":v.type||"image/png"},body:v});
+  toast(r.ok?"다른 컴퓨터로 보냈습니다":(await r.json().catch(()=>({}))).detail||"보내지 못했습니다")}catch(e){toast("보내지 못했습니다 (네트워크 오류)")}}
+const clipBody=c=>`<div>${c.text!==undefined?`<span class="tx">${esc(c.text.slice(0,300))}</span>`:`<img alt="복사한 이미지" src="${clipUrl(c)}">`}<small>${c.dev===DEV?"이 컴퓨터에서 보냄":"다른 컴퓨터에서 옴"} · ${hm(c.at)}</small></div>`;
+const clipBtn=(c,cls="")=>c.text!==undefined||CB.canImage?`<button type="button" class="${cls}" data-c="${c.id}">복사</button>`:`<button type="button" class="${cls}" data-s="${c.id}">저장</button>`; // http에서는 이미지를 클립보드에 넣을 수 없다
+function clipDraw(){$("clips").innerHTML=clips.map(c=>`<div class="clip">${clipBody(c)}${clipBtn(c)}</div>`).reverse().join("");$("clipClear").hidden=!clips.length}
+function clipCardHide(){clearTimeout(clipHide);$("clipCard").hidden=true}
+function onClip({clip:c,keep}){clips=clips.filter(x=>keep.includes(x.id));clips.push(c);clipDraw();if(c.dev===DEV)return;
+ if($("dualPop").hidden){$("dualBtn").classList.add("dot");$("clipCard").innerHTML=`<div class="clip">${clipBody(c)}</div>${clipBtn(c,"go")}<button type="button" data-x aria-label="알림 닫기">닫기</button>`;$("clipCard").hidden=false;clearTimeout(clipHide);clipHide=setTimeout(clipCardHide,20000)}}
+const clipPng=async c=>{const r=await fetch(clipUrl(c));if(!r.ok)throw 0;const b=await r.blob();if(b.type==="image/png")return b; // 클립보드에는 PNG만 넣을 수 있다
+ const im=await createImageBitmap(b),cv=document.createElement("canvas");cv.width=im.width;cv.height=im.height;cv.getContext("2d").drawImage(im,0,0);return new Promise(ok=>cv.toBlob(ok,"image/png"))};
+async function clipClick(e){const b=e.target.closest("button");if(!b)return;const c=clips.find(x=>x.id===+(b.dataset.c||b.dataset.s));
+ if(c&&b.dataset.c){if(c.text!==undefined)await copyText(c.text);else toast(await CB.writeImage(clipPng(c))?"이미지를 복사했습니다":"이미지를 복사하지 못했습니다")}
+ else if(c){const f=await fetch(clipUrl(c)).then(r=>r.ok?r.blob():null).catch(()=>null);if(!f){toast("이미지를 받지 못했습니다");return}
+  const a=document.createElement("a");a.href=URL.createObjectURL(f);setTimeout(()=>URL.revokeObjectURL(a.href),60000);a.download=`clipboard_${c.id}.${c.mime.split("/")[1].replace("jpeg","jpg")}`;document.body.append(a);a.click();a.remove()}
+ if(b.closest("#clipCard"))clipCardHide()}
+$("clips").onclick=$("clipCard").onclick=clipClick;$("clipClear").onclick=()=>send("CLIP_CLEAR");
+$("clipSendBox").hidden=!CB.canRead;$("clipSend").onclick=async()=>{let v;try{v=await CB.read()}catch(e){return toast("브라우저가 클립보드 읽기를 막았습니다. 위 칸에 붙여 넣어 주세요")}clipSend(v)};
+$("clipKey").textContent=/Mac|iPhone|iPad/.test(navigator.platform)?"⌘V":"Ctrl+V";
+document.addEventListener("paste",e=>{const own=e.target===$("clipIn");if(dual.screens<2||!own&&e.target.closest&&e.target.closest("input,textarea,[contenteditable]"))return; // 글을 쓰는 칸에서는 평소처럼 붙여 넣는다
+ const v=CB.fromPaste(e);e.preventDefault();clipSend(v)});
+// ---- 내 계정: 비밀번호 바꾸기, 로그아웃 ----
+const mePop=popup($("who"),$("mePop"),{close:()=>{$("pwForm").hidden=true;$("pwForm").reset()}});$("who").onclick=()=>mePop.toggle();
+$("logout").onclick=()=>logout();
+$("pwOpen").onclick=()=>{$("pwForm").hidden=!$("pwForm").hidden;if(!$("pwForm").hidden)$("pwOld").focus()};
+$("pwForm").onsubmit=async e=>{e.preventDefault();const m=(t,bad=true)=>{$("pwMsg").textContent=t;$("pwMsg").classList.toggle("bad",bad)};
+ if(pc)return m("송출을 멈춘 뒤에 바꿔 주세요.");if($("pwNew").value!==$("pwNew2").value)return m("새 비밀번호가 서로 다릅니다.");
+ leaving=true;const r=await api("/api/login",{id:MYID,password:$("pwOld").value,newPassword:$("pwNew").value});
+ if(!r.ok){leaving=false;return m(r.detail||"바꾸지 못했습니다.")}
+ SS.set({token:r.token,room:ROOM});location.reload()};
+// ---- 수강생 계정: 가입 승인, 정지, 비밀번호 초기화(강의자) ----
+let accs=[],accSeen=null;const accTemp={}; // accTemp: 방금 초기화한 임시 비밀번호. 이 화면에만 있고 새로고침하면 사라진다
+async function accLoad(){try{const r=await fetch(SV+"/api/accounts?token="+TOKEN);if(!r.ok)return;accs=(await r.json()).accounts}catch(e){return}
+ const wait=accs.filter(a=>a.status==="pending"),fresh=wait.filter(a=>!accSeen||!accSeen.has(a.id));
+ if(fresh.length){toast(accSeen?`${fresh.map(a=>a.name).join(", ")} 님이 가입을 신청했습니다`:`가입 승인을 기다리는 사람이 ${wait.length}명 있습니다`);if(curTab!=="who")document.querySelector('#tabs [data-tab="who"]').classList.add("dot")}
+ accSeen=new Set(wait.map(a=>a.id));accDraw()}
+function accDraw(){const wait=accs.filter(a=>a.status==="pending"),btn=(a,act,t,g)=>`<button ${g?'class="ghost"':""} data-id="${esc(a.id)}" data-act="${act}">${t}</button>`;
+ const row=(a,ctl)=>`<div class="shareRow"><span>${esc(a.name)} <small>${esc(a.id)}</small></span>${ctl}</div>`;
+ $("accPending").innerHTML=wait.map(a=>row(a,btn(a,"approve","승인")+btn(a,"reject","거절",1))).join("")||"기다리는 사람이 없습니다";$("accPending").classList.toggle("empty",!wait.length);$("accAll").hidden=wait.length<2;
+ const q=$("accFind").value.trim().toLowerCase(),rest=accs.filter(a=>a.status!=="pending"&&(a.name+" "+a.id).toLowerCase().includes(q));
+ $("accList").innerHTML=rest.map(a=>a.status==="blocked"?row(a,'<span class="tag">정지됨</span>'+btn(a,"unblock","정지 해제",1)):
+  row(a,(accTemp[a.id]&&a.temp?`<button class="ghost" data-id="${esc(a.id)}" data-act="show">임시 비밀번호 보기</button>`:a.temp?'<span class="tag">임시 비밀번호</span>':"")+btn(a,"reset","초기화",1)+btn(a,"block","정지",1))).join("")||"수강생 계정이 없습니다";
+ $("accList").classList.toggle("empty",!rest.length)}
+async function accDo(id,action){const r=await api(`/api/accounts/${encodeURIComponent(id)}?token=${TOKEN}`,{action});if(!r.ok)toast(r.detail||"처리하지 못했습니다");else if(r.password)accTemp[id]=r.password;return r.ok}
+async function accClick(e){const b=e.target.closest("button[data-act]");if(!b)return;const a=accs.find(x=>x.id===b.dataset.id),act=b.dataset.act;if(!a)return;
+ if(act==="show"){b.textContent=b.textContent===accTemp[a.id]?"임시 비밀번호 보기":accTemp[a.id];return} // 화면 공유 중일 수 있어 눌렀을 때만 보인다
+ if(act==="block"&&!confirm(`${a.name} 님을 정지할까요? 바로 강의실에서 나가게 됩니다.`))return;
+ if(act==="reset"&&!confirm(`${a.name} 님의 비밀번호를 초기화할까요? 지금 화면에서 로그아웃되고, 임시 비밀번호로 다시 들어와야 합니다.`))return;
+ b.disabled=true;await accDo(a.id,act);await accLoad()}
+$("accPending").onclick=$("accList").onclick=accClick;$("accFind").oninput=accDraw;
+$("accAll").onclick=async()=>{const w=accs.filter(a=>a.status==="pending");$("accAll").disabled=true;for(const a of w)await accDo(a.id,"approve");$("accAll").disabled=false;await accLoad();toast(`${w.length}명을 승인했습니다`)};
 const send=(type,payload={})=>ws&&ws.readyState===1&&ws.send(JSON.stringify({type,payload}));
+// 녹화 서버(MediaMTX)는 VP8 영상을 파일로 저장하지 못한다. 저장되는 형식(H264 → VP9 → AV1)을 앞에 두고, VP8은 마지막 수단으로만 남긴다.
+const CODEC_ORDER=["video/H264","video/VP9","video/AV1"];
+function preferRecordable(pc){try{
+ const rank=c=>{const i=CODEC_ORDER.indexOf(c.mimeType);return i<0?9:i};
+ const list=[...RTCRtpSender.getCapabilities("video").codecs].sort((a,b)=>rank(a)-rank(b));
+ pc.getTransceivers().forEach(t=>{if(t.sender.track&&t.sender.track.kind==="video")t.setCodecPreferences(list)});
+}catch(e){console.warn("코덱 우선순위를 정하지 못했습니다",e)}}
 const SOURCES={cam:["카메라",null],screen:["화면","monitor"],window:["창","window"]};
 // ---- 소리 게이지: 송출되는 마이크/화면 소리의 크기를 막대로 보여 준다 ----
-const M={mic:null,sys:null,ownCtx:null}; // 각각 AnalyserNode 또는 null
+const M={mic:null,sys:null}; // 각각 AnalyserNode 또는 null
 function mkAnalyser(ac,node){const an=ac.createAnalyser();an.fftSize=1024;node.connect(an);return an} // 소리는 내보내지 않고 읽기만 한다
 const meterBuf=new Float32Array(1024),shown={mic:0,sys:0};
 function levelDb(an){an.getFloatTimeDomainData(meterBuf);let sum=0;for(let i=0;i<meterBuf.length;i++)sum+=meterBuf[i]*meterBuf[i];
@@ -479,59 +825,117 @@ function drawFrame(){
   const path=()=>{ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,cw,ch,r):ctx.rect(x,y,cw,ch)};
   ctx.save();path();ctx.clip();ctx.drawImage(c.camV,x,y,cw,ch);ctx.restore();
   path();ctx.lineWidth=Math.max(2,Math.round(w*.002));ctx.strokeStyle="#fff";ctx.stroke()}}
-async function startCam(){
+async function startCam(){ // 카메라 영상만 맡는다. 마이크는 아래 "소리 섞기"가 따로 맡아서, 캠 오버레이를 꺼도 목소리는 나간다
  if(!comp||comp.camStream||comp.camBusy)return true; // 이미 켜져 있거나 켜는 중이면 무시
  const c=comp;c.camBusy=true;let cs;
- try{cs=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480}},audio:true})}
+ try{cs=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:640},height:{ideal:480}}})}
  catch(e){c.camBusy=false;toast("카메라 권한이 필요합니다 (화면만 송출합니다)");$("camOn").checked=false;return false}
  c.camBusy=false;
- if(comp!==c){stopTracks(cs);return false} // 기다리는 사이 송출이 끝났으면 받은 카메라를 바로 끈다
+ if(comp!==c||!$("camOn").checked){stopTracks(cs);return false} // 기다리는 사이 송출이 끝났거나 껐으면 받은 카메라를 바로 끈다
  c.camStream=cs;c.camV.srcObject=cs;c.camV.play().catch(()=>{});
- if(cs.getAudioTracks().length){ // 마이크는 화면 소리와 섞어서 내보낸다
-  c.micNode=c.ac.createMediaStreamSource(new MediaStream(cs.getAudioTracks()));
-  c.micNode.connect(c.dest);M.mic=mkAnalyser(c.ac,c.micNode)}
  return true}
 function stopTracks(s){s&&s.getTracks().forEach(t=>t.stop())}
 function stopCam(){
  if(!comp||!comp.camStream)return;
- if(comp.micNode){comp.micNode.disconnect();comp.micNode=null;M.mic=null}
  stopTracks(comp.camStream);comp.camStream=null;comp.camV.srcObject=null} // 카메라 표시등도 꺼진다
+// ---- 소리 섞기: 마이크와 화면 소리를 한 트랙으로 섞어 보낸다. 트랙은 송출 내내 하나라서, 켜고 꺼도 연결을 다시 맺지 않는다 ----
+let MX=null,micOn=true,sysOn=true,micId="";try{micId=localStorage.micId||""}catch(e){}
+function openMixer(screen){
+ const ac=new AudioContext(),dest=ac.createMediaStreamDestination();ac.resume();
+ // 아무것도 연결되지 않으면 브라우저가 소리 패킷을 아예 보내지 않고, 송출 서버는 소리 없는 방송으로 굳혀 나중에 마이크를 켜도 안 들린다. 무음을 늘 흘려 둔다
+ const quiet=ac.createConstantSource();quiet.offset.value=0;quiet.connect(dest);quiet.start();
+ MX={ac,dest,micStream:null,micNode:null,sysGain:null,busy:false};
+ if(screen&&screen.getAudioTracks().length){
+  const src=ac.createMediaStreamSource(new MediaStream(screen.getAudioTracks())),g=MX.sysGain=ac.createGain();
+  g.gain.value=sysOn?1:0;src.connect(g);g.connect(dest);M.sys=mkAnalyser(ac,g)}
+ renderSound()}
+function closeMixer(){if(!MX)return;const m=MX;micStop();MX=null;M.sys=null;m.ac.close().catch(()=>{});renderSound()}
+async function getMic(){ // 고른 마이크가 빠졌으면 기본 마이크로 다시 시도한다
+ try{return await navigator.mediaDevices.getUserMedia({audio:micId?{deviceId:{exact:micId}}:true})}
+ catch(e){if(!micId||e.name==="NotAllowedError")throw e;setMicId("");return navigator.mediaDevices.getUserMedia({audio:true})}}
+async function micStart(){
+ const m=MX;if(!m||!micOn||m.micStream||m.busy)return;m.busy=true;let ms=null,want=micId;
+ try{ms=await getMic();want=micId;if(!ms.getAudioTracks().length)throw new Error("소리 트랙 없음")}catch(e){ms=null;if(MX===m){micOn=false;toast(e.name==="NotAllowedError"?"마이크 권한이 필요합니다 (주소창 자물쇠에서 허용)":"마이크를 찾지 못했습니다. 소리 설정에서 확인하세요")}}
+ m.busy=false;
+ if(ms&&(MX!==m||!micOn)){stopTracks(ms);ms=null}
+ if(ms){m.micStream=ms;m.micNode=m.ac.createMediaStreamSource(ms);m.micNode.connect(m.dest);M.mic=mkAnalyser(m.ac,m.micNode);
+  ms.getAudioTracks()[0].onended=()=>{if(m.micStream===ms){micStop();micOn=false;renderSound();toast("마이크 연결이 끊겼습니다")}};
+  if(want!==micId){micStop();micStart()} // 켜는 사이 다른 마이크를 골랐으면 그것으로 바꾼다
+  listMics()}
+ renderSound()}
+function micStop(){const m=MX;if(!m||!m.micStream)return;m.micNode.disconnect();stopTracks(m.micStream);m.micStream=m.micNode=null;M.mic=null} // 장치를 놓으므로 마이크 표시등도 꺼진다
+function setMicId(id){micId=id;try{localStorage.micId=id}catch(e){}}
+function renderSound(){
+ for(const [id,on,name] of[["micBtn",micOn,"마이크"],["sysBtn",sysOn,"화면 소리"],["fsMic",micOn,"마이크"]]){const b=$(id);b.classList.toggle("off",!on);b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",`${name} ${on?"켜짐":"꺼짐"}`)}
+ $("meterMic").hidden=!MX||!micOn;$("meterSys").hidden=!MX||!MX.sysGain}
+$("micBtn").onclick=()=>{micOn=!micOn;if(micOn)micStart();else micStop();renderSound()};
+$("sysBtn").onclick=()=>{sysOn=!sysOn;if(MX&&MX.sysGain)MX.sysGain.gain.value=sysOn?1:0;renderSound()};
+// ---- 소리 설정: 마이크 고르기·확인, 스피커 켜기/끄기·음량·확인 ----
+async function listMics(){try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="audioinput"&&d.deviceId&&d.deviceId!=="default");
+ $("micSel").innerHTML='<option value="">기본 마이크</option>'+ds.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||"마이크 "+(i+1))}</option>`).join("");
+ $("micSel").value=ds.some(d=>d.deviceId===micId)?micId:""}catch(e){}}
+if(navigator.mediaDevices)navigator.mediaDevices.ondevicechange=()=>listMics();
+const soundPop=popup($("soundBtn"),$("soundPanel"),{open:()=>listMics(),close:()=>micTestStop()});$("soundBtn").onclick=soundPop.toggle;
+const camPop=popup($("camSet"),$("camPop"));$("camSet").onclick=camPop.toggle;
+$("micSel").onchange=()=>{setMicId($("micSel").value);if(MX&&MX.micStream){micStop();micStart()}if(micTest){micTestStop();micTestStart()}};
+let micTest=null; // 송출하지 않고 입력만 확인한다 {ac,ms,an,peak,timer}
+async function micTestStart(){
+ if(!window.isSecureContext){$("micMsg").textContent="마이크는 localhost 또는 HTTPS 주소에서만 쓸 수 있습니다";return}
+ $("micMsg").textContent="마이크를 여는 중…";let ms;
+ try{ms=await getMic()}catch(e){$("micMsg").textContent=e.name==="NotAllowedError"?"마이크 권한이 필요합니다 (주소창 자물쇠에서 허용)":"마이크를 찾지 못했습니다";return}
+ micTestStop();if($("soundPanel").hidden){stopTracks(ms);return}
+ const ac=new AudioContext();ac.resume();const t=micTest={ac,ms,an:mkAnalyser(ac,ac.createMediaStreamSource(ms)),heard:false};
+ $("micTestBtn").textContent="확인 끝내기";$("micMsg").textContent="말해 보세요. 막대가 움직이면 정상입니다";listMics();
+ t.timer=setInterval(()=>{const db=levelDb(t.an);$("mTest").style.width=Math.round(Math.max(0,Math.min(1,(db+60)/60))*100)+"%";
+  if(db>-45&&!t.heard){t.heard=true;$("micMsg").textContent="소리가 잘 들어옵니다"}},60)}
+function micTestStop(){const t=micTest;if(!t)return;micTest=null;clearInterval(t.timer);stopTracks(t.ms);t.ac.close().catch(()=>{});$("mTest").style.width=0;$("micTestBtn").textContent="마이크 확인";$("micMsg").textContent=""}
+$("micTestBtn").onclick=()=>micTest?micTestStop():micTestStart();
+// 스피커: 내 화면에서 나는 소리(강의·화면 공유·지난 부분)만 조절한다
+const spk={on:true,vol:1,blocked:false};try{const v=JSON.parse(localStorage.spk||"null");if(v&&v.vol>=0&&v.vol<=1)spk.vol=v.vol}catch(e){} // blocked: 브라우저가 소리 자동 재생을 막은 상태
+function applySound(){
+ for(const [id,live] of[["remote",1],["shareV",1],["dvrV",0],["dvrV2",0]]){const v=$(id),quietNow=live&&dvr.on;
+  v.volume=quietNow?0:spk.vol;v.muted=!spk.on||spk.blocked||!!quietNow}
+ $("spkBtn").innerHTML=`<svg class="i"><use href="#i-vol"/></svg>${spk.on?"스피커 켜짐":"스피커 꺼짐"}`;$("spkBtn").classList.toggle("off",!spk.on);$("spkBtn").setAttribute("aria-pressed",spk.on);$("spkVol").value=spk.vol*100;$("spkVol").disabled=!spk.on;
+ $("stSpk").classList.toggle("off",!spk.on);$("stSpk").setAttribute("aria-pressed",spk.on)}
+$("stSpk").onclick=()=>$("spkBtn").click();
+const stSnd=popup($("stSnd"),$("stSndPop"));$("stSnd").onclick=()=>stSnd.toggle();
+$("spkBtn").onclick=()=>{spk.on=!spk.on;spk.blocked=false;applySound()};
+$("spkVol").oninput=()=>{spk.vol=$("spkVol").value/100;try{localStorage.spk=JSON.stringify({vol:spk.vol})}catch(e){}applySound()};
+$("spkTest").onclick=async()=>{ // 삐- 삐- 두 번
+ if(!spk.on||!spk.vol){toast("스피커가 꺼져 있거나 음량이 0입니다");return}
+ const ac=new AudioContext();await ac.resume();const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
+ const o=ac.createOscillator();o.frequency.value=880;o.connect(g);const t=ac.currentTime+.05,v=.3*spk.vol;
+ for(const d of[0,.45]){g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(v,t+d+.02);g.gain.setValueAtTime(v,t+d+.28);g.gain.linearRampToValueAtTime(0,t+d+.3)}
+ o.start(t);o.stop(t+.8);o.onended=()=>ac.close();toast("삐 소리가 두 번 나면 정상입니다. 안 들리면 컴퓨터의 소리 출력 장치와 음량을 확인하세요")};
 async function buildComposite(screen){
  const canvas=document.createElement("canvas");canvas.width=1280;canvas.height=720;
  const screenV=hiddenVideo(),camV=hiddenVideo();
  screenV.srcObject=new MediaStream(screen.getVideoTracks());
- const ac=new AudioContext(),dest=ac.createMediaStreamDestination();ac.resume();
- // 오디오 트랙은 처음부터 하나 만들어 둔다(나중에 추가하면 재협상이 필요하다)
- if(screen.getAudioTracks().length){
-  const sysNode=ac.createMediaStreamSource(new MediaStream(screen.getAudioTracks()));
-  sysNode.connect(dest);M.sys=mkAnalyser(ac,sysNode)}
- comp={canvas,ctx:canvas.getContext("2d"),screen,screenV,camV,camStream:null,micNode:null,ac,dest,stopTick:null};
+ comp={canvas,ctx:canvas.getContext("2d"),screen,screenV,camV,camStream:null,stopTick:null};
  await screenV.play().catch(()=>{});
  comp.stopTick=startTicker(drawFrame,33);
  if($("camOn").checked)await startCam();
- const out=canvas.captureStream(30);
- dest.stream.getAudioTracks().forEach(t=>out.addTrack(t));
- return out}
+ return canvas.captureStream(30)}
 function teardownComposite(){
  if(!comp)return;const c=comp;comp=null;
  c.stopTick&&c.stopTick();stopTracks(c.camStream);stopTracks(c.screen);
- c.screenV.remove();c.camV.remove();c.ac.close().catch(()=>{})}
+ c.screenV.remove();c.camV.remove()}
 $("camOn").onchange=()=>{if(!comp)return;$("camOn").checked?startCam():stopCam()};
 async function publish(kind){
  await stopPublish();
  try{
-  if(kind==="cam")stream=await navigator.mediaDevices.getUserMedia({video:true,audio:true});
+  if(kind==="cam"){stream=await navigator.mediaDevices.getUserMedia({video:true});openMixer(null)}
   else{
    const screen=await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:SOURCES[kind][1]},audio:true});
-   stream=await buildComposite(screen); // 화면 + (선택) 캠 오버레이를 한 영상으로 합성
+   openMixer(screen);stream=await buildComposite(screen); // 화면 + (선택) 캠 오버레이를 한 영상으로 합성
   }
  }catch(e){await stopPublish();$("pubState").textContent=window.isSecureContext?`${SOURCES[kind][0]} 권한이 필요합니다 (주소창 자물쇠에서 허용)`:"HTTPS 또는 localhost 주소에서만 송출할 수 있습니다";return}
+ await micStart();
+ if(!MX||!stream)return; // 권한을 묻는 사이 중지했다
+ stream.addTrack(MX.dest.stream.getAudioTracks()[0]);
  $("local").srcObject=stream;
- if(kind==="cam"&&stream.getAudioTracks().length){ // 카메라만 송출할 때도 마이크 게이지를 쓴다
-  M.ownCtx=new AudioContext();M.ownCtx.resume();
-  M.mic=mkAnalyser(M.ownCtx,M.ownCtx.createMediaStreamSource(new MediaStream(stream.getAudioTracks())))}
  pc=new RTCPeerConnection();
- stream.getTracks().forEach(t=>pc.addTrack(t,stream));
+ stream.getTracks().forEach(t=>pc.addTrack(t,stream));preferRecordable(pc);
  const offer=await pc.createOffer();
  await pc.setLocalDescription(offer);
  await new Promise(r=>{if(pc.iceGatheringState==="complete")r();
@@ -539,23 +943,84 @@ async function publish(kind){
  const res=await fetch(`${MEDIA}/${ROOM}/whip?token=${TOKEN}`,
   {method:"POST",headers:{"Content-Type":"application/sdp"},body:pc.localDescription.sdp});
  if(!res.ok){await stopPublish();$("pubState").textContent=`송출 실패 (${res.status})`;return}
- resource=res.headers.get("Location");
+ resource=new URL(res.headers.get("Location"),res.url).href;
  await pc.setRemoteDescription({type:"answer",sdp:await res.text()});
- $("pubState").textContent=`● ${SOURCES[kind][0]} 송출 중`;$("waiting").classList.remove("show");
+ $("pubState").textContent=`● ${SOURCES[kind][0]} 송출 중`;for(const [k,id] of[["cam","cam"],["screen","scr"],["window","win"]])$(id).classList.toggle("live",k===kind);pubKind=kind;fsPrivacy();$("waiting").classList.remove("show");
  (comp?comp.screen:stream).getVideoTracks()[0].onended=()=>stopPublish(); // 합성 중이면 원본 화면 공유가 끝났을 때
 }
 async function stopPublish(){
  if(resource){try{await fetch(resource,{method:"DELETE"})}catch(e){}resource=null}
  if(pc){pc.close();pc=null}
- teardownComposite();
- M.mic=M.sys=null;if(M.ownCtx){M.ownCtx.close().catch(()=>{});M.ownCtx=null}
+ teardownComposite();closeMixer();
  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
- $("local").srcObject=null;$("pubState").textContent="";if(staff)$("waiting").classList.add("show");
+ $("local").srcObject=null;$("pubState").textContent="";pubKind="";fsPrivacy();for(const id of["cam","scr","win"])$(id).classList.remove("live");if(staff)$("waiting").classList.add("show");
 }
+let pubKind=""; // 지금 송출하는 것: cam / screen / window
 $("cam").onclick=()=>publish("cam");
 $("scr").onclick=()=>publish("screen");
 $("win").onclick=()=>publish("window");
 $("stopPub").onclick=()=>stopPublish();
+// ---- 화면 그림판: 서버 PC에서 접속한 강의자만, 버튼으로 투명 그림판 앱(paint-rs)을 띄운다 ----
+async function ovInit(){try{const r=await fetch(`${SV}/api/overlay?token=${TOKEN}`);if(r.ok&&(await r.json()).enabled)$("ovGrp").hidden=false}catch(e){}}
+async function ovStart(n){const K=navigator.userAgent.includes("Mac")?"Cmd":"Ctrl";ovPop.shut();
+ const r=await fetch(`${SV}/api/overlay?token=${TOKEN}${n==null?"":"&monitor="+n}`,{method:"POST"}).catch(()=>null);
+ toast(r&&r.ok?`화면 그림판을 띄웁니다 · 그리기/클릭 전환 ${K}+Shift+D · 끝내기 ${K}+Shift+X`:"화면 그림판을 띄우지 못했습니다")}
+const ovPop=popup($("ovBtn"),$("ovPop"));
+$("ovBtn").onclick=async()=>{if(!$("ovPop").hidden){ovPop.shut();return}
+ let ms=[];try{const r=await fetch(`${SV}/api/overlay/monitors?token=${TOKEN}`);if(r.ok)ms=(await r.json()).monitors}catch(e){}
+ if(ms.length<2){ovStart();return} // 한 대뿐이거나 목록을 못 받으면 마우스가 있는 모니터에 띄운다
+ const x0=Math.min(...ms.map(m=>m.x)),y0=Math.min(...ms.map(m=>m.y)),w=Math.max(...ms.map(m=>m.x+m.w))-x0,h=Math.max(...ms.map(m=>m.y+m.h))-y0,k=Math.min(300/w,190/h),map=$("ovMap");
+ map.style.cssText=`width:${w*k}px;height:${h*k}px`; // 실제 배치 그대로 줄여서 보여 준다
+ map.innerHTML=ms.map(m=>`<button data-m="${+m.index}" style="left:${(m.x-x0)*k}px;top:${(m.y-y0)*k}px;width:${m.w*k-4}px;height:${m.h*k-4}px" title="${+m.width}×${+m.height}"><b>${+m.index+1}</b>${m.primary?"주 모니터":""}</button>`).join("");
+ ovPop.show();map.querySelector("button").focus()};
+$("ovMap").onclick=e=>{const b=e.target.closest("[data-m]");if(b)ovStart(b.dataset.m)};
+// ---- YouTube 송출: 서버가 영상을 받아 YouTube로 다시 보낸다 ----
+let yt=null,ytTimer=0,ytWant=false; // ytWant: 이 화면에서 시작을 눌렀다(멈추면 이유를 알려 준다)
+const ytCur=()=>yt&&yt.streams&&yt.streams[ROOM]||null;
+async function ytSync(){clearTimeout(ytTimer);
+ try{const r=await fetch(`${SV}/api/youtube/status?token=${TOKEN}`),v=await r.json().catch(()=>({}));yt=r.ok?v:{enabled:false,detail:v.detail}}catch(e){yt={enabled:false,detail:"서버에 연결하지 못했습니다."}}
+ ytDraw();const c=ytCur();ytTimer=setTimeout(ytSync,!$("ytForm").hidden||c&&c.running&&!c.live?2000:15000)}
+function ytDraw(){const c=ytCur(),on=!!(c&&c.running),live=on&&c.live!==false,need=yt.enabled&&yt.ffmpeg===false&&!on;
+ $("yt").classList.toggle("live",on);$("ytLb").textContent=live?"송출 중":on?"연결 중":"YouTube";
+ $("ytNeed").hidden=!need;if(need)for(const e of $("ytNeed").querySelectorAll("[data-os]"))e.hidden=["macos","windows","linux"].includes(yt.os)&&e.dataset.os!==yt.os; // 서버 컴퓨터에 맞는 방법만
+$("ytSet").style.display=need||on||!yt.enabled?"none":"grid";
+ $("ytKey").placeholder=yt.saved?"저장한 키를 씁니다 (바꾸려면 입력)":"스트림 키";$("ytForget").hidden=!yt.saved;
+ const m=$("ytMsg"),err=c&&c.lastError||"";m.classList.toggle("live",live);m.classList.toggle("bad",!live&&!!(err||!yt.enabled));
+ m.textContent=!yt.enabled?yt.detail||"송출 서버가 꺼져 있습니다. 강의 서버를 다시 켜 주세요.":live?`● YouTube로 송출 중 · ${mmss(Date.now()-c.since*1000)}`:on?err||"YouTube에 연결하는 중…":err;
+ const g=$("ytGo");g.hidden=need||!yt.enabled;g.textContent=on?"송출 중지":"송출 시작";
+ if(ytWant&&c&&!on){ytWant=false;toast("YouTube 송출이 멈췄습니다. "+err)}}
+const ytPop=popup($("yt"),$("ytForm"),{open:async()=>{await ytSync();if(!ytCur()?.running)$("ytKey").focus()},close:()=>{$("ytKey").value=""}});
+$("yt").onclick=()=>ytPop.toggle();
+async function ytCall(what,body={}){$("ytGo").disabled=true;const r=await api(`/api/youtube/${what}?token=${TOKEN}`,{room:ROOM,...body});$("ytGo").disabled=false;await ytSync();
+ if(!r.ok){$("ytMsg").textContent=r.detail||"처리하지 못했습니다.";$("ytMsg").classList.add("bad")}return r.ok}
+$("ytForm").onsubmit=async e=>{e.preventDefault();if($("ytGo").disabled||!yt)return;
+ if(ytCur()?.running){ytWant=false;return ytCall("stop")}
+ const k=$("ytKey").value.trim();if(!k&&!yt.saved){$("ytMsg").textContent="스트림 키를 입력해 주세요.";$("ytMsg").classList.add("bad");return $("ytKey").focus()}
+ if(await ytCall("start",{streamKey:k,remember:$("ytKeep").checked})){ytWant=true;$("ytKey").value=""}};
+$("ytForget").onclick=()=>ytCall("forget");
+// ---- 디스코드 채널의 글을 이 강의실 채팅으로 가져오기 ----
+let dcTimer=0;
+function dcDraw(v){clearTimeout(dcTimer);const ok=v.state==="ok",sel=$("dcCh"),m=$("dcMsg"),ch=v.channels||[];
+ $("dcTok").hidden=v.hasToken&&v.state!=="error";$("dcHow").hidden=ok&&ch.length>0;$("dcOff").hidden=!v.hasToken;sel.hidden=!ok||!ch.length;m.classList.toggle("bad",v.state==="error");
+ if(document.activeElement!==sel){sel.innerHTML='<option value="">채널을 골라 주세요</option>'+(v.channel&&!ch.some(c=>c.id===v.channel)?`<option value="${esc(v.channel)}">(봇이 볼 수 없는 채널)</option>`:"")+ch.map(c=>`<option value="${esc(c.id)}">#${esc(c.name)} · ${esc(c.guild)}</option>`).join("");sel.value=v.channel||""}
+ const cur=ch.find(c=>c.id===v.channel);
+ m.textContent=v.state==="error"?v.detail:v.state==="connecting"?"디스코드에 연결하는 중…":!ok?"디스코드 채널의 글을 이 강의실 채팅에 보여 줍니다.":!ch.length?`${v.bot} 봇이 연결됐습니다. 이제 봇을 디스코드 서버에 초대해 주세요.`:cur?`#${cur.name}의 글이 이 강의실 채팅에 보입니다.`:"글을 가져올 채널을 골라 주세요.";
+ if(v.hasToken)dcTimer=setTimeout(dcLoad,ok&&ch.length?30000:3000)}
+async function dcLoad(){try{const r=await fetch(`${SV}/api/discord/${encodeURIComponent(ROOM)}?token=${TOKEN}`);if(r.ok)dcDraw(await r.json())}catch(e){}}
+async function dcSet(body){const r=await api(`/api/discord/${encodeURIComponent(ROOM)}?token=${TOKEN}`,body);if(r.ok)dcDraw(r);else{$("dcMsg").textContent=r.detail||"저장하지 못했습니다.";$("dcMsg").classList.add("bad")}return r.ok}
+$("dcGo").onclick=async()=>{const t=$("dcToken").value.trim();if(t&&await dcSet({token:t}))$("dcToken").value=""};
+$("dcCh").onchange=async()=>{const sel=$("dcCh");sel.blur();if(await dcSet({channel:sel.value}))toast(sel.value?"디스코드 채널을 연결했습니다":"디스코드 채널 연결을 풀었습니다")};
+$("dcOff").onclick=()=>{if(confirm("디스코드 봇 연결을 끊고 저장한 토큰을 지울까요? 모든 강의실에서 디스코드 글이 더 들어오지 않습니다."))dcSet({token:""})};
+// ---- 채팅 웹훅: 공개 채팅(DM 제외)을 외부 주소로 전달 ----
+async function whInit(){try{const r=await fetch(`${SV}/api/webhook/${ROOM}?token=${TOKEN}`);if(!r.ok)return;
+ const v=await r.json();$("whUrl").value=v.url||"";$("whFmt").value=v.format||"json";
+ $("whState").textContent=v.url?"설정됨":"해제됨"}catch(e){}}
+async function whSet(url){const r=await fetch(`${SV}/api/webhook/${ROOM}?token=${TOKEN}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url,format:$("whFmt").value})});
+ const v=await r.json().catch(()=>({}));
+ $("whState").textContent=r.ok?(url?"설정됨":"해제됨"):(v.detail||`실패 (${r.status})`);
+ if(r.ok&&!url)$("whUrl").value=""}
+$("whSave").onclick=()=>whSet($("whUrl").value.trim());
+$("whOff").onclick=()=>whSet("");
 const cv=$("overlay"),ctx=cv.getContext("2d");
 // 지금 보이는 판서(선·글씨)를 0~1 좌표로 기록해 둔다. 캔버스는 크기가 "실제로 바뀔 때만" 다시 맞추고 이 기록으로 다시 그린다.
 // (width/height에 값을 대입하면 같은 값이어도 캔버스가 지워지므로, 매번 대입하면 판서가 1초 만에 사라진다)
@@ -633,8 +1098,8 @@ const st=$("stage");
 function pos(e){const r=st.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}}
 // ---- 도구: 펜(드래그) / 글씨(클릭 후 키보드 입력) ----
 let tool="pen",txtEl=null,curIcon="check",dragStart=null,curStroke=null;
-const TOOL_HINT={pen:"영상 위를 드래그하면 판서 (종류·굵기는 팔레트에서)",hl:"드래그해서 형광펜으로 강조합니다",eraser:"지우고 싶은 판서 위를 드래그합니다 (영상은 지워지지 않음)",
- text:"영상 위를 클릭하고 입력 · Enter 확정 · Esc 취소",shape:"드래그해서 도형을 그립니다 (종류는 도형 아래에서 선택)",move:"옮길 글씨·도형·아이콘·선을 클릭해서 끌어 놓습니다 (지우개 자국은 옮길 수 없음)",icon:"고른 아이콘을 영상 위 원하는 곳에 클릭해서 올립니다"};
+const TOOL_HINT={pen:"영상 위를 드래그하면 판서 (한 번 더 누르면 색·굵기 설정)",hl:"드래그해서 형광펜으로 강조합니다",eraser:"지우고 싶은 판서 위를 드래그합니다 (영상은 지워지지 않음)",
+ text:"영상 위를 클릭하고 입력 · Enter 확정 · Esc 취소",shape:"드래그해서 도형을 그립니다 (종류는 위에서 선택)",move:"옮길 글씨·도형·아이콘·선을 클릭해서 끌어 놓습니다 (지우개 자국은 옮길 수 없음)",icon:"고른 아이콘을 영상 위 원하는 곳에 클릭해서 올립니다"};
 const TOOL_BTN={pen:"toolPen",hl:"toolHl",eraser:"toolEraser",text:"toolText",shape:"toolShape",icon:"toolIcon",move:"toolMove"};
 const BASE_W={pen:.005,hl:.035,eraser:.04}; // 굵기(화면 높이 대비)의 기준. 굵기 선택은 여기에 배율을 곱한다
 const STROKE_MODE={pen:()=>$("penStyle").value,hl:()=>"highlight",eraser:()=>"erase"};
@@ -648,10 +1113,11 @@ function setTool(t){commitText();dragStart=null;curStroke=null;sel=null;mv=null;
  st.classList.toggle("texting",t==="text");st.classList.toggle("drawing-shape",t==="shape"||t==="eraser"||t==="hl");st.classList.toggle("placing",t==="icon");st.classList.toggle("moving",t==="move");
  $("penStyle").classList.toggle("show",t==="pen");$("shapeKind").classList.toggle("show",t==="shape");$("iconPick").classList.toggle("show",t==="icon");
  $("toolHint").textContent=TOOL_HINT[t];redraw()}
-function setColor(c){$("color").value=c;document.querySelectorAll("#swatches i").forEach(i=>i.classList.toggle("on",i.dataset.c===c))}
+const penPop=popup($("penOpt"),$("penPop"));$("penOpt").onclick=penPop.toggle;
+function setColor(c){$("color").value=c;$("penDot").style.background=c;document.querySelectorAll("#swatches i").forEach(i=>i.classList.toggle("on",i.dataset.c===c))}
 document.querySelectorAll("#swatches i").forEach(i=>i.onclick=()=>setColor(i.dataset.c));
 $("color").oninput=()=>setColor($("color").value);setColor($("color").value);
-for(const k in TOOL_BTN)$(TOOL_BTN[k]).onclick=()=>setTool(k);
+for(const k in TOOL_BTN)$(TOOL_BTN[k]).onclick=()=>{const again=tool===k;setTool(k);if(k==="shape"||again&&k!=="icon"&&k!=="move")penPop.show()}; // 도형은 종류를 바로 고르게, 쓰던 도구를 한 번 더 누르면 설정을 연다
 $("iconPick").innerHTML=Object.entries(ICONS).map(([k,[label,d]])=>`<button data-i="${k}" title="${label}" aria-label="${label}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></button>`).join("");
 function pickIcon(k){curIcon=k;document.querySelectorAll("#iconPick button").forEach(b=>b.classList.toggle("on",b.dataset.i===k))}
 $("iconPick").onclick=e=>{const b=e.target.closest("button");if(b)pickIcon(b.dataset.i)};pickIcon(curIcon);
@@ -668,13 +1134,13 @@ function openText(p){
  onEnter(el,()=>commitText());
  el.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();commitText(false)}});
  el.addEventListener("blur",()=>commitText())}
-st.onclick=e=>{if(!staff||e.target.id==="txtEdit")return;
+st.onclick=e=>{if(!canDraw()||dvr.on||e.target.id==="txtEdit")return;
  if(tool==="text")openText(pos(e));
  else if(tool==="icon"){const p=pos(e);send("ICON",{icon:curIcon,x:p.x,y:p.y,size:+$("txtSize").value*2.5,color:$("color").value})}};
 function shapeOp(a,b){const [kind,fill]=$("shapeKind").value.split("-");return{k:"p",kind,a,b,color:$("color").value,fill:!!fill,w:lineW("pen")}}
 const strokeTool=()=>tool==="pen"||tool==="hl"||tool==="eraser";
 const strokePoint=(p,dragging)=>({...p,color:tool==="eraser"?"#000000":$("color").value,isDragging:dragging,mode:STROKE_MODE[tool](),w:lineW(tool)});
-st.onpointerdown=e=>{if(!staff)return;
+st.onpointerdown=e=>{if(!canDraw()||dvr.on)return;
  if(strokeTool()){drawing=true;last=pos(e);send("DRAW",strokePoint(last,false))}
  else if(tool==="shape")dragStart=pos(e);
  else if(tool==="move"){const p=pos(e);sel=pick(p);mv=sel?{o:sel,s:p,dx:0,dy:0,sent:false}:null;if(mv)try{st.setPointerCapture(e.pointerId)}catch(_){};redraw()}};
@@ -702,7 +1168,7 @@ function watcher(v,path,wait){
     pc2=new RTCPeerConnection();const mine=pc2;
     mine.addTransceiver("video",{direction:"recvonly"});mine.addTransceiver("audio",{direction:"recvonly"});
     mine.ontrack=e=>{fails=0;if(v.srcObject!==e.streams[0]){v.srcObject=e.streams[0];wait&&wait(false);
-      v.play().catch(()=>{v.muted=true;v.play().catch(()=>{});toast("화면을 클릭하면 소리가 켜집니다")})}};
+      v.play().catch(e=>{if(e.name!=="NotAllowedError")return;spk.blocked=true;applySound();v.play().catch(()=>{});toast("화면을 클릭하면 소리가 켜집니다")})}};
     await mine.setLocalDescription(await mine.createOffer());
     await new Promise(r=>{if(mine.iceGatheringState==="complete")r();
      else{mine.addEventListener("icegatheringstatechange",()=>mine.iceGatheringState==="complete"&&r());setTimeout(r,2000)}});
@@ -718,7 +1184,7 @@ function watcher(v,path,wait){
  })();
  return()=>{on=false;if(wake)wake();if(pc2)pc2.close();v.srcObject=null}}
 function startWatch(){watcher($("remote"),ROOM,(w,f)=>{$("waiting").classList.toggle("show",w);$("waitMore").hidden=!(w&&f>=5)})}
-$("stage").addEventListener("click",()=>{for(const id of["remote","shareV"]){const v=$(id);if(v.muted&&v.srcObject){v.muted=false;v.play().catch(()=>{})}}});
+$("stage").addEventListener("click",()=>{if(spk.blocked){spk.blocked=false;applySound()}});
 // ---- 수강생 화면 공유: 요청 → 강의자 허용 → 공유 시작 ----
 // share: 서버가 알려 주는 상태 {presenter, requests(강의자만), requested(내 요청 여부)}
 let share={presenter:null,requests:[],requested:false},shareLive=false,shareBusy=false,sharePc=null,shareRes=null,shareStream=null;
@@ -731,23 +1197,23 @@ async function startShare(){
  shareStream=st;
  try{
   const pc3=sharePc=new RTCPeerConnection();
-  st.getTracks().forEach(t=>pc3.addTrack(t,st));
+  st.getTracks().forEach(t=>pc3.addTrack(t,st));preferRecordable(pc3);
   await pc3.setLocalDescription(await pc3.createOffer());
   await new Promise(r=>{if(pc3.iceGatheringState==="complete")r();
    else{pc3.addEventListener("icegatheringstatechange",()=>pc3.iceGatheringState==="complete"&&r());setTimeout(r,2000)}});
   const res=await fetch(`${MEDIA}/${ROOM}__share/whip?token=${TOKEN}`,{method:"POST",headers:{"Content-Type":"application/sdp"},body:pc3.localDescription.sdp});
   if(!res.ok)throw new Error("whip "+res.status);
-  shareRes=res.headers.get("Location");
+  shareRes=new URL(res.headers.get("Location"),res.url).href;
   await pc3.setRemoteDescription({type:"answer",sdp:await res.text()});
  }catch(e){await stopShare();shareBusy=false;renderShare();toast("화면 공유를 시작하지 못했습니다");return}
- shareLive=true;shareBusy=false;
+ shareLive=true;shareBusy=false;fsPrivacy();
  st.getVideoTracks()[0].onended=()=>endShare(); // 브라우저의 "공유 중지" 막대로 끝낸 경우
  renderShare()}
 async function stopShare(){ // 내 쪽 송출만 정리한다
  if(shareRes){try{await fetch(shareRes,{method:"DELETE"})}catch(e){}shareRes=null}
  if(sharePc){sharePc.close();sharePc=null}
  if(shareStream){shareStream.getTracks().forEach(t=>{t.onended=null;t.stop()});shareStream=null}
- shareLive=false}
+ shareLive=false;fsPrivacy()}
 async function endShare(){const was=shareLive;await stopShare();if(was||share.presenter===NAME)send("SHARE_END");renderShare()}
 function renderShare(){
  const viewing=!!share.presenter&&share.presenter!==NAME;
@@ -763,17 +1229,45 @@ function renderShare(){
  }else{
   const b=$("shareBtn"),t=$("shareStatus");let state=share.presenter===NAME?(shareLive?"live":"granted"):share.requested?"requested":"idle";
   const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
-  b.className=state==="granted"?"primary":"";b.disabled=shareBusy;t.className=state==="live"?"live":"";
-  if(state==="idle"){b.innerHTML=ic("share")+"내 화면 공유 요청";t.textContent="강의자가 허용하면 내 화면을 모두에게 보여 줄 수 있습니다"}
-  else if(state==="requested"){b.innerHTML="요청 취소";t.textContent="강의자의 허용을 기다리는 중입니다"}
-  else if(state==="granted"){b.innerHTML=ic("share")+"공유 시작";t.textContent="허용되었습니다. 공유할 화면을 선택하세요"}
-  else{b.innerHTML=ic("stop")+"공유 중지";t.textContent="● 내 화면을 공유하고 있습니다"}
+  b.className={granted:"primary",requested:"wait",live:"live"}[state]||"";b.disabled=shareBusy;t.className=state==="live"?"live":"";
+  const [icon,label,say]={idle:["share","화면 공유 요청",""],requested:["share","요청 취소","화면 공유: 강의자의 허용을 기다리는 중"],granted:["share","공유 시작","허용되었습니다. 공유할 화면을 선택하세요"],live:["stop","공유 중지","● 내 화면을 공유하고 있습니다"]}[state];
+  b.innerHTML=ic(icon)+label;t.textContent=say;
   b.dataset.state=state}}
 $("shareBtn").onclick=()=>{const st=$("shareBtn").dataset.state;
  if(st==="idle")send("SHARE_REQUEST");else if(st==="requested")send("SHARE_CANCEL");
  else if(st==="granted")startShare();else if(st==="live")endShare()};
 $("shareAdmin").onclick=e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.a==="grant")send("SHARE_GRANT",{name:b.dataset.n});else if(b.dataset.a==="deny")send("SHARE_DENY",{name:b.dataset.n});else send("SHARE_STOP")};
+// ---- 판서 허용: 수강생 요청 → 강의자 허용(여러 명 가능) → 회수. 강의자가 접속자 목록에서 바로 허용할 수도 있다 ----
+let pen={drawers:[],requests:[],requested:false},memberList=[];
+const canDraw=()=>staff||pen.drawers.includes(NAME);
+function onPenState(n){
+ const prev=pen,had=canDraw();pen={drawers:n.drawers||[],requests:n.requests||[],requested:!!n.requested};
+ if(staff){const added=pen.requests.filter(x=>!prev.requests.includes(x));
+  if(added.length){toast(`${added.join(", ")} 님이 판서를 요청했습니다`);ping("who")}}
+ else{const can=canDraw();
+  $("palette").classList.toggle("teacher-only",!can);$("palette").classList.add("student");$("stage").classList.toggle("staff",can);
+  if(can&&!had){setTool("pen");toast("판서가 허용되었습니다. 화면에 직접 그릴 수 있습니다")}
+  else if(had&&!can){commitText(false);setTool("pen");drawing=false;$("iconPick").classList.remove("show");toast("판서가 종료되었습니다")}
+  else if(prev.requested&&!pen.requested&&!can)toast("판서 요청이 거절되었거나 취소되었습니다")}
+ renderPen();renderMembers()}
+function renderPen(){
+ if(staff){
+  $("penAdmin").innerHTML=pen.requests.map(n=>`<div class="shareRow"><span>${esc(n)}</span><button data-a="PEN_GRANT" data-n="${esc(n)}">허용</button><button class="ghost" data-a="PEN_DENY" data-n="${esc(n)}">거절</button></div>`)
+   .concat(pen.drawers.map(n=>`<div class="shareRow"><span><b>${esc(n)}</b> 판서 중</span><button data-a="PEN_REVOKE" data-n="${esc(n)}">회수</button></div>`)).join("")||"요청이 없습니다. 접속자 목록에서 바로 허용할 수도 있습니다";
+  $("penAdmin").classList.toggle("empty",!pen.requests.length&&!pen.drawers.length)
+ }else{const s=canDraw()?"on":pen.requested?"wait":"idle",b=$("penBtn");b.dataset.state=s;
+  for(const x of[b,$("fsPen")]){x.classList.toggle("wait",s==="wait");x.classList.toggle("live",s==="on");
+   x.innerHTML=`<svg class="i"><use href="#i-pen"/></svg>${s==="on"?"판서 끝내기":s==="wait"?"요청 취소":"판서 요청"}`}
+  $("penStatus").textContent=s==="on"?"● 화면에 직접 그릴 수 있습니다":s==="wait"?"판서: 강의자의 허용을 기다리는 중":"";$("penStatus").className=s==="on"?"live":""}}
+function penClick(e){const b=e.target.closest("button[data-a]");if(b)send(b.dataset.a,{name:b.dataset.n})}
+$("penAdmin").onclick=penClick;$("members").onclick=penClick;
+$("penBtn").onclick=()=>send($("penBtn").dataset.state==="idle"?"PEN_REQUEST":"PEN_END");
+function renderMembers(){const seen=new Set();
+ $("members").innerHTML=memberList.map(m=>{const isStaff=m.role==="teacher"||m.role==="admin",on=pen.drawers.includes(m.name),first=!seen.has(m.name);seen.add(m.name);
+  const ctl=isStaff||!first?"":staff?`<button class="ghost penMini" data-a="${on?"PEN_REVOKE":"PEN_GRANT"}" data-n="${esc(m.name)}">${on?"판서 회수":"판서 허용"}</button>`:on?'<span class="role">판서 중</span>':"";
+  return`<li>${esc(m.name)} <span class="role">${{teacher:"강사",admin:"관리자"}[m.role]||""}</span>${m.screens>1?`<span class="role">화면 ${m.screens}개</span>`:""}${ctl}</li>`}).join("")}
+renderPen();
 function onShareState(n){
  const prev=share;share={presenter:n.presenter||null,requests:n.requests||[],requested:!!n.requested};
  if(staff){const added=share.requests.filter(x=>!prev.requests.includes(x));
@@ -795,17 +1289,18 @@ function shotName(){const d=new Date();
  const base=`screenshot_${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}_${pad2(d.getHours())}${pad2(d.getMinutes())}${pad2(d.getSeconds())}`;
  let name=base+".png",n=2;while(shots.some(x=>x.name===name))name=`${base}_${n++}.png`;return name}
 function renderShot(){
+ const bgNow=dvr.on?dvr.bg:boardBg,opsNow=dvr.on?dvr.ops:ops; // 지난 부분을 보는 중이면 보이는 그 장면을 캡처한다
  const W=1600,H=900,c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");
  g.fillStyle="#0b1220";g.fillRect(0,0,W,H);
- if(boardBg!=="video"){g.fillStyle=BOARD_FILL[boardBg];g.fillRect(0,0,W,H);
-  if(boardBg==="grid"){g.strokeStyle="#cbd5e1";g.lineWidth=1;g.beginPath();
+ if(bgNow!=="video"){g.fillStyle=BOARD_FILL[bgNow];g.fillRect(0,0,W,H);
+  if(bgNow==="grid"){g.strokeStyle="#cbd5e1";g.lineWidth=1;g.beginPath();
    for(let x=0;x<=W;x+=W*.05){g.moveTo(Math.round(x)+.5,0);g.lineTo(Math.round(x)+.5,H)}
    for(let y=0;y<=H;y+=W*.05){g.moveTo(0,Math.round(y)+.5);g.lineTo(W,Math.round(y)+.5)}g.stroke()}}
- const v=$("stage").classList.contains("sharing")?$("shareV"):staff?$("local"):$("remote");
- if(boardBg==='video'&&v.videoWidth&&v.readyState>=2){const k=Math.min(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*k,h=v.videoHeight*k;
+ const v=dvr.on?dvr.v:$("stage").classList.contains("sharing")?$("shareV"):staff?$("local"):$("remote");
+ if(bgNow==='video'&&v.videoWidth&&v.readyState>=2){const k=Math.min(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*k,h=v.videoHeight*k;
   g.drawImage(v,(W-w)/2,(H-h)/2,w,h)} // 화면에 보이는 것과 같게 object-fit:contain
  const layer=document.createElement("canvas");layer.width=W;layer.height=H;const lg=layer.getContext("2d");
- for(const o of ops)paint(lg,W,H,o); // 지우개는 판서 층에서만 지우므로 따로 그려서 합친다
+ for(const o of opsNow)paint(lg,W,H,o); // 지우개는 판서 층에서만 지우므로 따로 그려서 합친다
  g.drawImage(layer,0,0);
  return c}
 function downloadShot(s){const a=document.createElement("a");a.href=s.url;a.download=s.name;document.body.append(a);a.click();a.remove()}
@@ -842,15 +1337,45 @@ $("svStart").onclick=()=>{
  if(!$("svQ").value||!options.length){toast("질문과 선택지를 입력하세요");return}
  send("SURVEY_START",{question:$("svQ").value,options,anonymous:$("svAnon").checked})};
 $("svEnd").onclick=()=>send("SURVEY_END");
-$("pollSave").onclick=async()=>{ // 이 방에서 끝난 퀴즈·설문 결과를 CSV(엑셀용, UTF-8 BOM)로 내려받는다
- try{const r=await fetch(`/api/polls/${ROOM}?token=${TOKEN}`);if(!r.ok){toast("저장된 결과가 없습니다 (퀴즈·설문을 종료해야 저장됩니다)");return}
-  const rows=(await r.text()).split("\n").filter(Boolean).map(l=>JSON.parse(l)),q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const out=[["시각","종류","질문","선택지","득표","응답자 수","응답자별 선택"].map(q).join(",")];
-  for(const p of rows)out.push([new Date(p.ts).toLocaleString("ko-KR"),p.kind==="quiz"?"퀴즈":"설문",p.question,p.options.map((o,i)=>`${o}=${p.tally[i]}`).join(" / "),p.tally.join(" / "),p.voted,
-   p.votes?Object.entries(p.votes).map(([n,i])=>`${n}:${p.options[i]}`).join(" / "):"(익명)"].map(q).join(","));
-  const url=URL.createObjectURL(new Blob(["\ufeff"+out.join("\r\n")],{type:"text/csv;charset=utf-8"}));
-  const a=document.createElement("a");a.href=url;a.download=`quiz_survey_${ROOM}.csv`;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);toast(`결과 ${rows.length}건 저장`)}
+// 엑셀용 CSV(UTF-8 BOM). =,+,-,@로 시작하는 글은 엑셀이 수식으로 실행하지 않게 앞에 '를 붙인다
+function csvSave(name,rows){const q=v=>{let t=String(v??"");if(typeof v!=="number"&&/^[=+\-@\t\r]/.test(t))t="'"+t;return`"${t.replace(/"/g,'""')}"`};
+ const url=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)}
+$("pollSave").onclick=async()=>{ // 이 방에서 끝난 퀴즈·설문 결과 전체
+ try{const r=await fetch(`${SV}/api/polls/${encodeURIComponent(ROOM)}?token=${TOKEN}`);if(!r.ok){toast("저장된 결과가 없습니다 (퀴즈·설문을 종료해야 저장됩니다)");return}
+  const rows=(await r.text()).split("\n").filter(Boolean).map(l=>JSON.parse(l));
+  csvSave(`quiz_survey_${ROOM}.csv`,[["시각","종류","질문","선택지","득표","응답자 수","응답자별 선택"],...rows.map(p=>[new Date(p.ts).toLocaleString("ko-KR"),p.kind==="quiz"?"퀴즈":"설문",p.question,p.options.map((o,i)=>`${o}=${p.tally[i]}`).join(" / "),p.tally.join(" / "),p.voted,p.votes?Object.entries(p.votes).map(([n,i])=>`${n}:${p.options[i]}`).join(" / "):"(익명)"])]);
+  toast(`결과 ${rows.length}건 저장`)}
  catch(e){toast("결과를 저장하지 못했습니다")}};
+// ---- 수업 기록: 출석부, 지난 퀴즈·설문, 질문(강의자) ----
+const day=t=>new Date(t).toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"}),hm=t=>new Date(t).toLocaleTimeString("ko-KR",{hour:"numeric",minute:"2-digit"}),mins=ms=>ms<60000?"1분 미만":Math.floor(ms/60000)+"분";
+let logs=[],logCur=null,logData=null;
+const logGet=async p=>{const r=await fetch(`${SV}/api/${p}?token=${TOKEN}`);if(!r.ok)throw 0;return r.json()};
+async function logOpen(){$("log").classList.add("show");$("logClose").focus();$("logBody").innerHTML='<p class="none">불러오는 중…</p>';
+ try{const v=await logGet("lessons/"+encodeURIComponent(ROOM));logs=v.lessons;if(v.old)logs.push({id:0,polls:v.old});
+  $("logList").innerHTML=logs.map(l=>`<button data-l="${l.id}">${l.id?`<b>${day(l.started)}</b><small>${hm(l.started)} ~ ${l.ended?hm(l.ended):'<span class="now">수업 중</span>'} · ${l.students}명</small>`:`<b>이전 기록</b><small>퀴즈·설문 ${l.polls}건</small>`}</button>`).join("");
+  if(logs.length)await logShow(logs[0].id);else $("logBody").innerHTML='<p class="none">아직 수업 기록이 없습니다. 강의자가 들어와 있는 동안이 수업 한 번으로 남습니다.</p>'}
+ catch(e){$("logBody").innerHTML='<p class="none">기록을 불러오지 못했습니다.</p>'}}
+async function logShow(id){logCur=logs.find(l=>l.id===id);document.querySelectorAll("#logList button").forEach(b=>b.classList.toggle("on",+b.dataset.l===id));
+ const v=await logGet(`lessons/${encodeURIComponent(ROOM)}/${id}`);if(logCur.id!==id)return;logData=v;
+ const at=v.attendance.map(a=>`<tr><td>${esc(a.name)} <small style="color:var(--muted)">${esc(a.id)}</small></td><td>${hm(a.first)}</td><td>${a.here?"접속 중":hm(a.last)}</td><td>${mins(a.ms)}</td></tr>`).join("");
+ const total=p=>Math.max(1,p.tally.reduce((a,b)=>a+b,0));
+ const polls=v.polls.map(p=>`<div class="q"><b>${esc(p.question)}</b> <small style="display:inline">${p.kind==="quiz"?"퀴즈":"설문"} · ${id?hm(p.ts):day(p.ts)+" "+hm(p.ts)} · ${p.voted}명</small>${p.options.map((o,i)=>`<div class="bar" style="width:${Math.max(24,Math.round(p.tally[i]/total(p)*100))}%">${esc(o)} ${p.tally[i]}</div>`).join("")}${p.votes&&p.voted?`<small>${Object.entries(p.votes).map(([n,i])=>`${esc(n)}: ${esc(p.options[i]??"")}`).join(" · ")}</small>`:""}</div>`).join("");
+ const qs=v.questions.map(q=>`<div class="q">${esc(q.text)}<small>${esc(q.name)} · ${hm(q.at)}${q.done?" · 답변 완료":""}</small></div>`).join("");
+ const none=t=>`<p class="none">${t}</p>`;
+ $("logBody").innerHTML=(id?`<h4><span>출석 ${v.attendance.length}명</span>${at?'<button id="logCsv">출석 저장 (CSV)</button>':""}</h4>${at?`<table><tr><th>이름</th><th>들어온 시각</th><th>나간 시각</th><th>머문 시간</th></tr>${at}</table>`:none("출석한 수강생이 없습니다.")}`:"")+
+  `<h4><span>퀴즈·설문</span></h4>${polls||none("끝난 퀴즈나 설문이 없습니다.")}`+(id?`<h4><span>질문</span></h4>${qs||none("올라온 질문이 없습니다.")}`:"")}
+const fdate=t=>{const d=new Date(t);return d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate())+"-"+pad2(d.getHours())+pad2(d.getMinutes())};
+$("logBody").onclick=e=>{if(e.target.id==="logCsv")csvSave(`attendance_${ROOM}_${fdate(logCur.started)}.csv`,[["이름","아이디","들어온 시각","나간 시각","머문 시간(분)"],...logData.attendance.map(a=>[a.name,a.id,new Date(a.first).toLocaleString("ko-KR"),a.here?"접속 중":new Date(a.last).toLocaleString("ko-KR"),Math.floor(a.ms/60000)])])};
+$("logAll").onclick=async()=>{try{const A=(await logGet("attendance/"+encodeURIComponent(ROOM))).attendance;if(!A.length)return toast("아직 출석 기록이 없습니다");
+ const L=logs.filter(l=>l.id&&l.students).sort((a,b)=>a.started-b.started),P=new Map(); // 가로는 수업, 세로는 수강생, 값은 머문 분
+ for(const a of A){if(!P.has(a.id))P.set(a.id,{});P.get(a.id).name=a.name;P.get(a.id)[a.lesson]=Math.max(1,Math.floor(a.ms/60000))}
+ csvSave(`attendance_${ROOM}.csv`,[["이름","아이디","출석한 수업 수",...L.map(l=>`${new Date(l.started).toLocaleDateString("ko-KR")} ${hm(l.started)} (분)`)],...[...P].sort((a,b)=>a[1].name.localeCompare(b[1].name,"ko")).map(([id,p])=>[p.name,id,L.filter(l=>p[l.id]).length,...L.map(l=>p[l.id]??"")])])}
+ catch(e){toast("출석부를 저장하지 못했습니다")}};
+$("logList").onclick=e=>{const b=e.target.closest("[data-l]");if(b)logShow(+b.dataset.l).catch(()=>toast("기록을 불러오지 못했습니다"))};
+$("logBtn").onclick=$("pollLog").onclick=logOpen;const logShut=()=>$("log").classList.remove("show");$("logClose").onclick=logShut;
+$("log").addEventListener("click",e=>{if(e.target===$("log"))logShut()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("log").classList.contains("show"))logShut()});
 $("qSend").onclick=()=>{if($("qText").value){send("QUESTION",{text:$("qText").value});$("qText").value=""}};
 // 한글 등 IME 조합 중 Enter 방어: Safari는 조합이 끝난 "뒤에" Enter keydown을 보내므로
 // isComposing만으로는 부족하다(마지막 글자가 한 번 더 입력됨). keyCode 229와 조합 종료 직후 한 틱도 무시한다.
@@ -861,7 +1386,8 @@ function onEnter(el,fn){let composing=false;
   if(e.key!=="Enter"||e.isComposing||e.keyCode===229||composing)return;
   e.preventDefault();fn()})}
 onEnter($("qText"),()=>$("qSend").click());
-$("hand").onclick=()=>send("HAND");
+function raiseHand(){send("HAND");toast("강의자에게 손들기를 알렸습니다");for(const id of["handBtn","fsHand","hand"]){const b=$(id);b.disabled=true;b.classList.add("on");setTimeout(()=>{b.disabled=false;b.classList.remove("on")},4000)}}
+$("hand").onclick=$("handBtn").onclick=$("fsHand").onclick=raiseHand;$("stFs").onclick=()=>fsToggle();$("fsPen").onclick=()=>$("penBtn").click();
 const sendChat=()=>{if(!$("chatText").value)return;
  const to=$("dmTo").value;
  send(to?"DM":"CHAT",to?{to,text:$("chatText").value}:{text:$("chatText").value});
@@ -873,7 +1399,7 @@ function uploadFile(file){
  if(!file.size){toast("빈 파일입니다");return}
  if(file.size>MAX_UPLOAD){toast("파일은 20MB까지 올릴 수 있습니다 ("+fmtSize(file.size)+")");return}
  const x=new XMLHttpRequest();
- x.open("POST",`/api/upload/${encodeURIComponent(ROOM)}?token=${encodeURIComponent(TOKEN)}&name=${encodeURIComponent(file.name)}`);
+ x.open("POST",`${SV}/api/upload/${encodeURIComponent(ROOM)}?token=${encodeURIComponent(TOKEN)}&name=${encodeURIComponent(file.name)}`);
  x.upload.onprogress=e=>{if(e.lengthComputable)toast(`${file.name} 올리는 중 ${Math.round(e.loaded/e.total*100)}%`)};
  x.onload=()=>{if(x.status===200)toast(file.name+" 올렸습니다");
   else{let m="올리지 못했습니다";try{m=JSON.parse(x.responseText).detail||m}catch(e){}toast(m)}};
@@ -887,16 +1413,21 @@ const ch=$("chat");
 ch.addEventListener("drop",e=>uploadFile(e.dataTransfer.files[0]));
 $("chatSend").onclick=sendChat;
 onEnter($("chatText"),sendChat);
-let curStrokeIn=null; // 지금 받고 있는 한 획
+let strokesIn={}; // 사람별로 지금 받고 있는 한 획
 function tally(t,opts){return opts.map((o,i)=>`<div class="bar" style="width:${20+(t[i]||0)*30}px">${esc(o)} ${t[i]||0}</div>`).join("")}
 let quizOpts=[];
+// 앱은 태그에 적은 onclick을 막으므로(보안 정책) 여기서 받는다
+document.addEventListener("click",e=>{const a=e.target.closest("#quiz .quiz-btn[data-i]"),d=e.target.closest("[data-done]");
+ if(a){send("QUIZ_ANSWER",{choice:+a.dataset.i});myAnswer("quiz",+a.dataset.i)}if(d)send("QUESTION_DONE",{id:+d.dataset.done})});
 function showQuiz(q){quizOpts=q.options;$("quiz").classList.remove("empty");
  $("quiz").innerHTML=`<p style="margin:4px 0;font-weight:600">${esc(q.question)}</p>`+
-  (staff?"":q.options.map((o,i)=>`<button class="quiz-btn" onclick="send('QUIZ_ANSWER',{choice:${i}})">${esc(o)}</button>`).join(""))+
+  (staff?"":q.options.map((o,i)=>`<button class="quiz-btn" data-i="${i}">${esc(o)}</button>`).join(""))+
   `<div id="tally"></div>`}
+// 내가 고른 답 표시. 다른 컴퓨터에서 고른 것과 새로고침 전의 것도 보인다
+function myAnswer(kind,i){if(i==null)return;$(kind).querySelectorAll(".quiz-btn").forEach((b,n)=>b.classList.toggle("on",n===i));if(kind==="survey")voted=true}
 function addQ(q){const d=document.createElement("div");d.id="q"+q.id;d.className=q.done?"done":"";
  d.innerHTML=`<b>${esc(q.name)}</b>: ${esc(q.text)} `+
-  (staff?`<button class="ghost" style="padding:1px 7px" onclick="send('QUESTION_DONE',{id:${q.id}})">완료</button>`:"");
+  (staff?`<button class="ghost" style="padding:1px 7px" data-done="${q.id}">완료</button>`:"");
  $("qs").append(d);ping("qa")}
 let surveyOpts=[],voted=false;
 function surveyTally(t,voted){const total=Math.max(1,t.reduce((a,b)=>a+b,0));
@@ -919,36 +1450,169 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2500)}
 const IMG_EXT=/\.(png|jpe?g|gif|webp)$/i;
-const fileUrl=(f,inline)=>`/api/files/${encodeURIComponent(ROOM)}/${f.id}/${encodeURIComponent(f.name)}?token=${encodeURIComponent(TOKEN)}${inline?"&inline=1":""}`;
+const fileUrl=(f,inline)=>`${SV}/api/files/${encodeURIComponent(ROOM)}/${f.id}/${encodeURIComponent(f.name)}?token=${encodeURIComponent(TOKEN)}${inline?"&inline=1":""}`;
 const fmtSize=n=>n<1024?n+" B":n<1048576?(n/1024).toFixed(0)+" KB":(n/1048576).toFixed(1)+" MB";
 function fileHtml(f){const card=`<a class="file" href="${fileUrl(f)}" download="${esc(f.name)}"><svg class="i"><use href="#i-file"/></svg><span><b>${esc(f.name)}</b><small>${fmtSize(f.size)} · 내려받기</small></span></a>`;
  return(IMG_EXT.test(f.name)?`<img class="fimg" alt="${esc(f.name)}" loading="lazy" src="${fileUrl(f,1)}" data-n="${esc(f.name)}" data-u="${fileUrl(f,1)}">`:"")+card}
-function addChat(cls,name,text,file){const d=document.createElement("div");d.className="msg "+cls;
+function addChat(cls,name,text,file,{via,links}={}){const d=document.createElement("div");d.className="msg "+cls;
  const tm=new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});
- d.innerHTML=`<span class="name">${esc(name)}<span class="time">${tm}</span></span><span class="body">${file?fileHtml(file):esc(text)}</span>`;
+ d.innerHTML=`<span class="name">${esc(name)}${via==="discord"?'<span class="via">디스코드</span>':""}<span class="time">${tm}</span></span><span class="body">${file?fileHtml(file):esc(text)}${(links||[]).map(l=>/^https:\/\//.test(l.url||"")?`<a class="ext" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.name||"파일")}</a>`:`<i>${esc(l.name||"")}</i>`).join("")}</span>`;
  const im=d.querySelector(".fimg");if(im)im.onclick=()=>{$("lbImg").src=im.dataset.u;$("lbName").textContent=im.dataset.n;$("lightbox").classList.add("show")};
- $("chat").append(d);$("chat").scrollTop=$("chat").scrollHeight;if(cls!=="mine")ping("chat")}
-function on({type,payload:p}){
- if(type==="REC_STATE")setRec(p.recording);
+ $("chat").append(d);$("chat").scrollTop=$("chat").scrollHeight;if(cls!=="mine")ping("chat");fsFeed(cls,name,text||(links||[]).map(l=>l.name).join(", "),file)}
+// ---- 전체 화면: 영상만 크게 보고, 채팅은 그 위에 겹친다. 전체 화면을 막는 브라우저(iPhone)에서는 창 안에 꽉 채운다 ----
+const FS={on:false,home:[],idle:0};
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function fsLayout(on){if(FS.on===on)return;FS.on=on;commitText();
+ document.body.classList.toggle("fs",on);
+ if(on)for(const id of["dvrBar","spkBox"]){const e=$(id);FS.home.push([e,e.parentNode,e.nextSibling]);$("fsBar").insertBefore(e,$("fsChat"))} // 쓰던 조작 도구를 아래 막대로 옮겼다가
+ else{for(const [e,p,n] of FS.home.reverse())p.insertBefore(e,n);FS.home=[];$("fsFeed").innerHTML="";document.querySelectorAll(".msg.reveal").forEach(m=>m.classList.remove("reveal"))} // 끝나면 제자리로 돌려놓는다
+ fsPrivacy();fsWake();fit();if(dvr.on)dvrPaint();$("chat").scrollTop=$("chat").scrollHeight}
+async function fsToggle(){if(!TOKEN)return;
+ if(FS.on){fsLayout(false);if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+ fsLayout(true);const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;try{if(f)await f.call(d)}catch(e){}}
+for(const t of["fullscreenchange","webkitfullscreenchange"])document.addEventListener(t,()=>{if(!fsEl())fsLayout(false)});
+function fsChat(open){document.body.classList.toggle("chat",open);$("fsChat").classList.toggle("on",open);$("fsChat").setAttribute("aria-pressed",open);
+ if(open){$("fsChat").classList.remove("dot");$("fsFeed").innerHTML="";$("chat").scrollTop=$("chat").scrollHeight;if(FS.on&&curTab==="chat")$("chatText").focus()}}
+function fsPrivacy(){document.body.classList.toggle("sharing-out",staff?pubKind==="screen"||pubKind==="window":shareLive)}
+function fsFeed(cls,name,text,file){if(!FS.on||quiet||cls==="mine"||document.body.classList.contains("chat"))return;
+ const d=document.createElement("div"),hide=cls==="dm"&&document.body.classList.contains("sharing-out");
+ d.innerHTML=hide?"귓속말이 왔습니다":`<b>${esc(name)}</b>${esc(file?"파일: "+file.name:text)}`;
+ $("fsFeed").append(d);while($("fsFeed").children.length>4)$("fsFeed").firstChild.remove();setTimeout(()=>d.remove(),7000);$("fsChat").classList.add("dot")}
+function fsWake(){document.body.classList.remove("idle");clearTimeout(FS.idle);if(FS.on)FS.idle=setTimeout(()=>{ // 마우스를 멈추면 막대를 숨긴다. 쓰고 있는 중이면 그대로 둔다
+ if($("fsBar").matches(":hover")&&matchMedia("(hover:hover)").matches||$("fsBar").querySelector(":focus-visible")||$("palette").matches(":hover")||!$("penPop").hidden||dvr.drag)fsWake();else document.body.classList.add("idle")},2800)}
+for(const t of["pointermove","pointerdown","keydown"])addEventListener(t,()=>FS.on&&fsWake(),{passive:true,capture:true});
+$("fsBtn").onclick=e=>{e.stopPropagation();fsToggle()};$("fsBtn").onpointerdown=e=>e.stopPropagation();$("fsExit").onclick=fsToggle;
+$("fsMic").onclick=()=>$("micBtn").click();
+$("fsChat").onclick=()=>{fsChat(!document.body.classList.contains("chat"))};$("fsChatX").onclick=()=>fsChat(false);
+function setAlpha(v){$("fsAlpha").value=v;document.documentElement.style.setProperty("--fsA",1-v/100);try{localStorage.fsAlpha=v}catch(e){}}
+$("fsAlpha").oninput=()=>setAlpha(+$("fsAlpha").value);{let v=30;try{v=+(localStorage.fsAlpha??30)}catch(e){}setAlpha(v>=0&&v<=80?v:30)}
+$("chat").addEventListener("click",e=>{const m=e.target.closest(".msg.dm");if(m&&FS.on)m.classList.add("reveal")});
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.isComposing||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&e.target.type!=="range")return;
+ if(e.code==="KeyF"){e.preventDefault();fsToggle()}
+ else if(e.key==="Escape"&&FS.on&&!fsEl())fsToggle()});
+// ---- 수업 중 되돌려 보기: 녹화 중일 때 슬라이더로 지난 부분을 본다(나에게만 적용, 실시간 화면은 뒤에서 계속 받는다) ----
+// 시간 기준은 "녹화 버튼을 누른 뒤 지난 ms". 판서는 기록 파일(JSONL), 영상은 MediaMTX 재생 서버에서 같은 시각을 가져온다.
+let rec=null; // {file, wall(시작 시각 ms), t0(이 PC 시계로 본 시작 시각)}
+const dvr={on:false,playing:true,pos:0,ops:[],strokes:{},bg:"video",events:[],idx:0,fetched:0,segs:[],segAt:0,segErr:false,cur:null,next:null,loading:false,v:$("dvrV"),gen:0,last:0,busy:false,drag:false};
+const DVR_EDGE=4000; // 실시간에 이만큼 가까워지면 실시간으로 돌아간다(저장된 영상은 몇 초 늦다)
+const recNow=()=>rec?Date.now()-rec.t0:0;
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600);return(h?h+":":"")+String(Math.floor(s/60)%60).padStart(h?2:1,"0")+":"+pad2(s%60)};
+function setDvrRec(info){
+ rec=info?{file:info.file,wall:Date.parse(info.wall),t0:Date.now()-info.elapsed}:null;
+ if(dvr.on){dvrLive();if(!rec)toast("녹화가 끝나 실시간 화면으로 돌아왔습니다")}
+ $("dvrBar").hidden=!rec}
+function applyOp(d,e){const p=e.payload,k=e.by||""; // 기록 한 줄을 판서 목록에 반영한다
+ if(e.type==="BOARD_BG")d.bg=p.bg;
+ else if(e.type==="CLEAR"){d.ops=[];d.strokes={}}
+ else if(e.type==="SHAPE")d.ops.push({k:"p",id:p.oid,kind:p.kind,a:{x:p.x1,y:p.y1},b:{x:p.x2,y:p.y2},color:p.color,fill:p.fill,w:p.w});
+ else if(e.type==="ICON")d.ops.push({k:"i",id:p.oid,icon:p.icon,x:p.x,y:p.y,size:p.size,color:p.color});
+ else if(e.type==="TEXT")d.ops.push({k:"t",id:p.oid,x:p.x,y:p.y,text:p.text,color:p.color,size:p.size});
+ else if(e.type==="MOVE"){const o=d.ops.find(o=>o.id===p.oid);if(o)shiftOp(o,p.dx,p.dy)}
+ else if(e.type==="DRAW"){const c=d.strokes[k];
+  if(p.isDragging&&c)c.pts.push({x:p.x,y:p.y});
+  else d.ops.push(d.strokes[k]={k:"s",id:p.oid,pts:[{x:p.x,y:p.y}],color:p.color,w:p.w||.005,mode:p.mode||"pen"})}
+ else return false;
+ return true}
+function dvrPaint(){const c=$("dvrC"),w=c.clientWidth,h=c.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const g=c.getContext("2d");g.clearRect(0,0,w,h);for(const o of dvr.ops)paint(g,w,h,o);$("dvr").dataset.bg=dvr.bg}
+function dvrRebuild(){dvr.ops=[];dvr.strokes={};dvr.bg="video";dvr.idx=0;dvrAdvance(true)}
+function dvrAdvance(force){let ch=force;
+ while(dvr.idx<dvr.events.length&&dvr.events[dvr.idx].t<=dvr.pos)ch=applyOp(dvr,dvr.events[dvr.idx++])||ch;
+ if(ch)dvrPaint()}
+async function dvrEvents(){const at=recNow(),r=await fetch(`${SV}/api/recordings/${ROOM}/${rec.file}?token=${TOKEN}`);
+ if(!r.ok)throw new Error("기록 "+r.status);
+ dvr.events=(await r.text()).trim().split("\n").flatMap(l=>{try{return[JSON.parse(l)]}catch(e){return[]}}); // 쓰는 중인 마지막 줄은 다음에 읽는다
+ dvr.fetched=at-500}
+async function dvrSegs(){dvr.segAt=Date.now();
+ try{const r=await fetch(`${PLAYBACK}/list?path=${encodeURIComponent(ROOM)}&token=${TOKEN}`);
+  dvr.segErr=!r.ok;dvr.segs=r.ok?(await r.json()).map(s=>({a:Date.parse(s.start)+1,b:Date.parse(s.start)+s.duration*1000})):[]}catch(e){dvr.segErr=true;dvr.segs=[]}}
+// 재생 서버는 구간 요청(Range)을 지원하지 않아 Safari가 주소를 바로 열지 못한다. 그래서 짧은 구간을 통째로 받아 재생하고,
+// 다음 구간은 미리 받아 두었다가 두 <video>를 번갈아 바꿔 이어 붙인다.
+const DVR_FIRST=8000,DVR_NEXT=20000; // 첫 구간은 짧게 받아 빨리 시작한다
+const segAtPos=pos=>{const w=rec.wall+pos;return dvr.segs.find(s=>s.a<=w&&w<s.b-500)};
+async function dvrChunk(pos,len){ // 그 시각에 저장된 영상이 없으면 null
+ const s=segAtPos(pos);if(!s)return null;
+ const w=rec.wall+pos,ms=Math.min(len,s.b-w);
+ const r=await fetch(`${PLAYBACK}/get?path=${encodeURIComponent(ROOM)}&start=${encodeURIComponent(new Date(w).toISOString())}&duration=${(ms/1000).toFixed(3)}&format=mp4&token=${TOKEN}`);
+ if(!r.ok)throw new Error("영상 "+r.status);
+ return{pos,end:pos+ms,url:URL.createObjectURL(new Blob([await r.blob()],{type:"video/mp4"}))}}
+function dvrPlay(){dvr.v.play().catch(e=>{if(e.name!=="NotAllowedError")return; // 소리 자동 재생이 막히면 소리를 끄고라도 보여 준다
+ spk.blocked=true;applySound();dvr.v.play().catch(()=>{});toast("화면을 클릭하면 소리가 켜집니다")})}
+function dvrShow(c){ // 받은 구간을 쉬고 있던 <video>에 넣고 바꿔 보여 준다
+ const old=dvr.v,v=c.v||(old===$("dvrV")?$("dvrV2"):$("dvrV"));
+ if(!c.v)v.src=c.url;
+ dvrFree(dvr.cur,old);dvr.cur=c;dvr.v=v;v.classList.add("on");if(dvr.playing)dvrPlay()}
+function dvrFree(c,v){v.pause();v.classList.remove("on");if(v.getAttribute("src")){v.removeAttribute("src");v.load()}if(c)URL.revokeObjectURL(c.url)}
+function dvrClear(){if(dvr.next&&!dvr.next.v)URL.revokeObjectURL(dvr.next.url);
+ const o=dvr.v===$("dvrV")?$("dvrV2"):$("dvrV");dvrFree(dvr.next&&dvr.next.v?dvr.next:null,o);dvrFree(dvr.cur,dvr.v);dvr.cur=dvr.next=null}
+async function dvrLoad(pos,len,next){ // next면 미리 받기, 아니면 받는 대로 보여 준다
+ const g=dvr.gen;dvr.loading=true;let c=null;
+ try{if(Date.now()-dvr.segAt>1000)await dvrSegs();if(g===dvr.gen)c=await dvrChunk(pos,len)}catch(e){dvr.segErr=true}
+ if(g!==dvr.gen){if(c)URL.revokeObjectURL(c.url);return}
+ dvr.loading=false;dvr.last=Date.now();dvr.retry=Date.now()+1000;
+ if(c&&next&&dvr.cur){const v=dvr.v===$("dvrV")?$("dvrV2"):$("dvrV");c.v=v;v.preload="auto";v.src=c.url;dvr.next=c}
+ else if(c)dvrShow(c);
+ $("dvrTag").textContent="지난 부분 보는 중"+(dvr.cur?"":dvr.segErr?" · 영상 서버(9996)에서 영상을 받지 못해 판서만 보입니다":" · 이 시각에는 저장된 영상이 없습니다")}
+async function dvrGo(ms){
+ if(!rec)return;if(ms>=recNow()-DVR_EDGE){dvrLive();return}
+ const g=++dvr.gen;dvrClear();dvr.loading=false;commitText(false);drawing=false;dragStart=null;
+ dvr.on=true;dvr.busy=true;dvr.pos=Math.max(0,ms);$("dvr").classList.add("on");applySound();
+ $("dvrPlay").disabled=false;$("dvrLive").textContent="실시간으로";$("dvrLive").classList.remove("live");
+ try{await Promise.all([dvrEvents(),dvrSegs()])}catch(e){if(g===dvr.gen){dvrLive();toast("지난 부분을 불러오지 못했습니다")}return}
+ if(g!==dvr.gen||!dvr.on)return; // 그 사이 다른 곳으로 옮겼으면 버린다
+ dvrRebuild();dvr.last=Date.now();dvr.busy=false;dvrLoad(dvr.pos,DVR_FIRST)}
+function dvrLive(){dvr.gen++;dvr.on=false;dvr.busy=dvr.loading=false;dvrClear();dvrPlaying(true);
+ $("dvr").classList.remove("on");applySound();
+ $("dvrPlay").disabled=true;$("dvrLive").textContent="● 실시간";$("dvrLive").classList.add("live")}
+function dvrPlaying(p){dvr.playing=p;$("dvrPlay").textContent=p?"일시정지":"재생"}
+$("dvrPlay").onclick=()=>{dvrPlaying(!dvr.playing);if(dvr.cur)dvr.playing?dvrPlay():dvr.v.pause()};
+$("dvrLive").onclick=dvrLive;
+$("dvrSeek").oninput=()=>{dvr.drag=true;$("dvrTime").textContent=`${mmss(+$("dvrSeek").value)} / ${mmss(recNow())}`};
+$("dvrSeek").onkeydown=e=>{const d={ArrowLeft:-5000,ArrowDown:-5000,ArrowRight:5000,ArrowUp:5000}[e.key];if(!d||!rec)return; // 방향키는 5초씩
+ e.preventDefault();dvrGo((dvr.on?dvr.pos:recNow())+d)};
+$("dvrSeek").onchange=()=>{dvr.drag=false;dvrGo(+$("dvrSeek").value)};
+setInterval(async()=>{if(!rec)return;
+ const now=Date.now(),dt=now-dvr.last;dvr.last=now;
+ if(dvr.on&&!dvr.busy&&!dvr.drag){const g=dvr.gen,c=dvr.cur;
+  if(c){dvr.pos=Math.min(c.end,c.pos+dvr.v.currentTime*1000);
+   if(dvr.v.ended||dvr.v.error){dvr.pos=c.end;if(dvr.next){const n=dvr.next;dvr.next=null;dvrShow(n)}else{dvrFree(c,dvr.v);dvr.cur=null}}
+   else if(!dvr.next&&!dvr.loading&&c.end-dvr.pos<8000&&now>(dvr.retry||0))dvrLoad(c.end,DVR_NEXT,true)}
+  else if(!dvr.loading){if(dvr.playing)dvr.pos+=dt; // 영상이 없는 구간은 판서만 시간에 맞춰 흐른다
+   if(now>(dvr.retry||0))dvrLoad(dvr.pos,DVR_FIRST)}
+  if(dvr.pos>=recNow()-1500){dvrLive()}
+  else{if(dvr.pos>dvr.fetched&&recNow()-dvr.fetched>1500){dvr.busy=true;try{await dvrEvents()}catch(e){}if(g!==dvr.gen)return;dvr.busy=false}
+   dvrAdvance()}}
+ // 값에 단계(step)를 두면 늘어나는 끝값과 어긋나 손잡이가 떨린다(step="any"). 실시간일 때는 항상 오른쪽 끝에 둔다.
+ if(!dvr.drag){const n=recNow();$("dvrSeek").max=n;$("dvrSeek").value=dvr.on?Math.min(dvr.pos,n):n;$("dvrTime").textContent=dvr.on?`${mmss(dvr.pos)} / ${mmss(n)}`:mmss(n)}
+},100);
+addEventListener("resize",()=>{if(dvr.on)dvrPaint()});
+applySound();renderSound();
+function on({type,payload:p,by}){
+ if(type==="REC_STATE"){setRec(p.recording);setDvrRec(p.rec)}
  else if(type==="SHARE_STATE")onShareState(p);
+ else if(type==="PEN_STATE")onPenState(p);
  else if(type==="BOARD_BG")setBoardBg(p.bg);
- else if(type==="STATE"){setRec(!!p.recording);if(p.share)onShareState(p.share);setBoardBg(p.boardBg);ops.length=0;curStrokeIn=null;sel=null;mv=null;(p.board||[]).forEach(on);redraw();$("qs").innerHTML="";p.questions.forEach(addQ);
-  (p.chat||[]).forEach(c=>c.to?addChat("dm",`${c.name} → ${c.to}`,c.text):addChat(c.name===NAME?"mine":"",c.name,c.text,c.file));
-  if(p.quiz){showQuiz(p.quiz)}if(p.survey){showSurvey(p.survey);if($("svTally"))$("svTally").innerHTML=surveyTally(p.surveyTally||[])}}
- else if(type==="DRAW"){
+ else if(type==="STATE"){setRec(!!p.recording);setDvrRec(p.rec);if(p.share)onShareState(p.share);if(p.pen)onPenState(p.pen);setBoardBg(p.boardBg);ops.length=0;strokesIn={};sel=null;mv=null;(p.board||[]).forEach(on);redraw();$("qs").innerHTML="";p.questions.forEach(addQ);
+  (p.chat||[]).forEach(c=>c.to?addChat("dm",`${c.name} → ${c.to}`,c.text):addChat(c.name===NAME&&!c.via?"mine":"",c.name,c.text,c.file,c));
+  if(p.quiz){showQuiz(p.quiz);myAnswer("quiz",p.myQuiz)}if(p.survey){showSurvey(p.survey);if($("svTally"))$("svTally").innerHTML=surveyTally(p.surveyTally||[]);myAnswer("survey",p.mySurvey)}}
+ else if(type==="DRAW"){const k=by||"";let curStrokeIn=strokesIn[k]; // 그리는 사람마다 이어지는 획을 따로 기억한다
   if(p.isDragging&&curStrokeIn&&ops.includes(curStrokeIn)){
    curStrokeIn.pts.push({x:p.x,y:p.y});
    if(curStrokeIn.mode==="highlight"||curStrokeIn.mode==="dash")redraw(); // 겹침·점선 모양을 위해 전체를 다시 그린다
    else{const n=curStrokeIn.pts.length;paint(ctx,cv.width,cv.height,{...curStrokeIn,pts:curStrokeIn.pts.slice(n-2)})}}
-  else{curStrokeIn={k:"s",id:p.oid,pts:[{x:p.x,y:p.y}],color:p.color,w:p.w||.005,mode:p.mode||"pen"};addOp(curStrokeIn)}}
+  else{curStrokeIn={k:"s",id:p.oid,pts:[{x:p.x,y:p.y}],color:p.color,w:p.w||.005,mode:p.mode||"pen"};strokesIn[k]=curStrokeIn;addOp(curStrokeIn)}}
  else if(type==="SHAPE")addOp({k:"p",id:p.oid,kind:p.kind,a:{x:p.x1,y:p.y1},b:{x:p.x2,y:p.y2},color:p.color,fill:p.fill,w:p.w});
  else if(type==="ICON")addOp({k:"i",id:p.oid,icon:p.icon,x:p.x,y:p.y,size:p.size,color:p.color});
  else if(type==="TEXT")addOp({k:"t",id:p.oid,x:p.x,y:p.y,text:p.text,color:p.color,size:p.size})
  else if(type==="MOVE"){const o=ops.find(o=>o.id===p.oid);if(o){if(mv&&mv.o===o)mv=null;shiftOp(o,p.dx,p.dy);redraw()}}
- else if(type==="CLEAR"){ops.length=0;ctx.clearRect(0,0,cv.width,cv.height);curStrokeIn=null;sel=null;mv=null}
+ else if(type==="CLEAR"){ops.length=0;ctx.clearRect(0,0,cv.width,cv.height);strokesIn={};sel=null;mv=null}
  else if(type==="SNIPPET"){const d=document.createElement("div");
   d.innerHTML=`<pre>${esc(p.text)}</pre><button class="ghost" style="padding:2px 8px;font-size:11px">복사</button>`;
-  d.querySelector("button").onclick=()=>navigator.clipboard.writeText(p.text);$("snips").prepend(d);ping("act")}
+  d.querySelector("button").onclick=()=>copyText(p.text);$("snips").prepend(d);ping("act")}
+ else if(type==="DUAL")onDual(p);
+ else if(type==="CLIP")onClip(p);
+ else if(type==="CLIPS"){clips=p.clips;clipDraw();if(!clips.length)clipCardHide()}
+ else if(type==="MY_ANSWER")myAnswer(p.kind,p.choice);
  else if(type==="QUIZ_START"){showQuiz(p);ping("act");if(!staff)toast("퀴즈가 시작되었습니다")}
  else if(type==="QUIZ_RESULT"&&$("tally"))$("tally").innerHTML=tally(p.tally,quizOpts);
  else if(type==="QUIZ_END"){$("quiz").innerHTML="퀴즈 종료<br>"+tally(p.tally,quizOpts)}
@@ -959,13 +1623,15 @@ function on({type,payload:p}){
  else if(type==="SURVEY_END"){$("survey").innerHTML="설문 종료<div>"+surveyTally(p.tally)+"</div>"}
  else if(type==="QUESTION")addQ(p);
  else if(type==="QUESTION_DONE"){const d=$("q"+p.id);d&&d.classList.add("done")}
- else if(type==="CHAT")addChat(p.name===NAME?"mine":"",p.name,p.text,p.file);
+ else if(type==="CHAT")addChat(p.name===NAME&&!p.via?"mine":"",p.name,p.text,p.file,p);
  else if(type==="DM")addChat("dm",`${p.from} → ${p.to}`,p.text);
  else if(type==="MEMBERS"){const sel=$("dmTo"),cur=sel.value;
   sel.innerHTML='<option value="">전체</option>'+
    p.members.filter(m=>m.name!==NAME).map(m=>`<option value="${esc(m.name)}">${esc(m.name)}${{teacher:" (강사)",admin:" (관리자)"}[m.role]||""}</option>`).join("");
   sel.value=[...sel.options].some(o=>o.value===cur)?cur:"";
-  $("members").innerHTML=p.members.map(m=>`<li>${esc(m.name)} <span class="role">${{teacher:"강사",admin:"관리자"}[m.role]||""}</span></li>`).join("")}
+  memberList=p.members;renderMembers()}
+ else if(type==="ACCOUNTS")accLoad();
+ else if(type==="KICKED"){if(!leaving)logout("로그아웃되었습니다. 비밀번호가 바뀌었거나 계정이 정지되었습니다.")}
  else if(type==="HAND")toast(`${p.name} 님이 손을 들었습니다`);
  else if(type==="ERROR")toast(p.message)}
 </script></body></html>
